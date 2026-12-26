@@ -8,7 +8,7 @@ js/icons.js     el çizimi simgeler
 js/vakit.js     namaz vakti hesabı
 data/           rehber, sorular, ahlak ayetleri, Kur'an
 
-Not: Dinî içerik yayından önce bilen birine okutulmalı. Elmalılı meal metninin kullanım hakkı doğrulanmadı.
+Not: Elmalılı meal metninin kullanım hakkı doğrulanmadı.
 
 TELEFONDA KULLANMA (site internete konunca)
 Android/Chrome: adresi aç > üç nokta > Ana ekrana ekle.

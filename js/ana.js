@@ -36,7 +36,7 @@ app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return
  if('tanitim'in x){yaz('tanisma','');sekme=0;ciz();scrollTo(0,0)}
 });
 app.addEventListener('input',e=>{if(e.target.id==='ad')yaz('ad',e.target.value)});
-ciz();uzakAl();
+ciz();duzenUygula();uzakAl();
 onayGonder();
 
 // İnternetten açıldığında: ana ekrana eklenebilir ve çevrimdışı çalışır

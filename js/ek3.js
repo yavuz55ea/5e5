@@ -40,7 +40,7 @@ const GIZLI=[['Cihazında kalanlar','Adın, kadın/erkek seçimin, şehrin, nama
  ['Dış hizmetler','Sunucu (Supabase) ve yazı tipi (Google Fonts) sağlayıcıları, bağlantı sırasında IP adresi gibi teknik kayıtlar tutabilir.'],
  ['Silme','Ayarlar’dan Meydan verilerini indirebilir veya silebilirsin. Sunucudaki diğer kayıtların silinmesini yöneticiden isteyebilirsin. Cihazdakiler, tarayıcı verisini silince gider.']];
 Object.assign(SAYFA,{
-esma(){return baslik('yildiz','Esmâ-i Hüsnâ')+'<input id="eara" type="search" placeholder="İsim veya anlam ara" aria-label="Esma ara">'+EK3.esma.map(([a,m],i)=>`<div class="kutu esma"><b>${i?i+'. ':''}${kac(a)}</b><br>${kac(m)}</div>`).join('')+'<small>Anlamlar kısa özettir. Bir din görevlisinin kontrolünü bekliyor.</small>'},
+esma(){return baslik('yildiz','Esmâ-i Hüsnâ')+'<input id="eara" type="search" placeholder="İsim veya anlam ara" aria-label="Esma ara">'+EK3.esma.map(([a,m],i)=>`<div class="kutu esma"><b>${i?i+'. ':''}${kac(a)}</b><br>${kac(m)}</div>`).join('')+'<small>Anlamlar kısa özettir.</small>'},
 hatim(){const h=hatimAl();return baslik('kuran','Hatim Takibi')+`<div class="kutu"><b>${h.c.length}/30 cüz</b><div class="cubuk2"><b style="width:${h.c.length/30*100}%"></b></div>Tamamladığın hatim: ${h.n}</div>`+
  (h.c.length===30?'<div class="kutu"><b>Maşallah, hatmin tamam!</b><button data-hatimbitti>Kaydet ve yenisine başla</button></div>':'')+
  CUZ.map(([s,a],i)=>`<div class="kutu satir"><b>${i+1}. cüz</b><button data-cuzac="${i}">Aç (${s}. sure, ${a}. ayet)</button><button data-cuz="${i+1}" aria-pressed="${h.c.includes(i+1)}">${h.c.includes(i+1)?'✓ Okudum':'Okudum'}</button></div>`).join('')+'<small>Cüz başlangıçları mushafa göre birkaç ayet fark edebilir.</small>'},
@@ -56,7 +56,7 @@ arAyarla();
 // Her çizimden sonra ilgili sayfalara ekler
 function ek3Ciz(){const s=sayfaAdi();
  if(s==='sure'){app.querySelectorAll('details').forEach(d=>{const o=EK3.okunus[d.querySelector('summary').textContent];if(o)d.querySelector('.ar')?.insertAdjacentHTML('afterend',`<p class="okunus"><i>${kac(o)}</i></p>`)});
-  app.querySelector('h1')?.insertAdjacentHTML('afterend',arSec()+'<small>Latin harfli okunuş Arapça sesleri tam vermez; bir bilenden dinleyerek öğren. Okunuşlar kontrol bekliyor.</small>')}
+  app.querySelector('h1')?.insertAdjacentHTML('afterend',arSec()+'<small>Latin harfli okunuş Arapça sesleri tam vermez; bir bilenden dinleyerek öğren.</small>')}
  if(s==='kuran'){app.querySelector('h1')?.insertAdjacentHTML('afterend',arSec()+'<a class="kutu satir" href="#hatim">Hatim takibi</a>');
   if(hedefAyet&&window.KURAN){const v=app.querySelectorAll('.ar')[hedefAyet-1];hedefAyet=0;if(v)setTimeout(()=>v.parentElement.scrollIntoView(),50)}}
  if(s==='ayar')app.insertAdjacentHTML('beforeend',`<h2>Vakit hatırlatma</h2><div class="kutu"><button data-hatirlat aria-pressed="${oku('hatirlat')==='1'}">${oku('hatirlat')==='1'?'✓ Açık':'Aç'}</button><p id="hbilgi"><small>Uygulama açıkken vakit girince haber verir. Kapalıyken de hatırlaması için aşağıdaki takvim dosyasını telefonunda aç.</small></p><button data-takvim>30 günlük vakitleri takvime ekle</button></div>`+arSec()+'<a class="kutu satir" href="#gizlilik">Gizlilik</a>')}

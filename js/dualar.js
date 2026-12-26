@@ -1,4 +1,4 @@
-// Namazda söylenenlerin Türkçe okunuşu. Yayından önce bilen birine okutulmalı.
+// Namazda söylenenlerin Türkçe okunuşu.
 const D={
  tekbir:['Tekbir','Allâhu ekber'],
  subhaneke:['Sübhâneke','Sübhânekellâhümme ve bi hamdik, ve tebârakesmük, ve teâlâ ceddük, ve lâ ilâhe ğayruk.'],

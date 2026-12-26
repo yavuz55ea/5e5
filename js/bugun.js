@@ -5,9 +5,15 @@ const KAPILAR={
  ogren:['Öğren','kuran',[['yol','40 Günlük Yol','kuran'],['tamnamaz','Baştan Sona Namaz','namaz'],['abdest','Abdest'],['temizlik','Gusül ve Teyemmüm','abdest'],['namaz','Resimli Namaz','namaz'],['ozel','Özel Namazlar','namaz'],['kuran','Kur’an'],['sure','Namaz Sureleri'],['farz','32 Farz'],['ahlak','Güzel Ahlak'],['esma','Esmâ-i Hüsnâ','yildiz'],['sozluk','Dinî Sözlük','kuran'],['test','Mini Test','neden']]],
  ibadet:['İbadetim','farz',[['gelisim','Gelişimim','yildiz'],['takip','Namaz Takibi','farz'],['plan','Namaz Planım','namaz'],['hatim','Hatim Takibi','kuran'],['oruc','Oruç ve Ramazan','yildiz'],['teravih','Teravih','yildiz'],['yanildim','Namazda Yanıldım','neden'],['zikir','Zikirmatik','ahlak'],['hesap','Kaza Hesapla','farz'],['kaza','Kaza Sayacı','farz'],['gunler','Dini Günler','yildiz']]],
  kesfet:['Keşfet','neden',[['neden','Neden?'],['onemli','Neden Önemli?','neden'],['dert','Bugün nasılsın?','ahlak'],['peygamber','Peygamberimiz','kuran'],['kissa','Kıssalar','kuran'],['dua','Günlük Dualar','sure']]],
- birlikte:['Meydan','sor',[['meydan','Meydan','sor'],['sor','Soru Sor'],['oneri','Öneriler','yildiz'],['kardeslik','Kardeşlik','ahlak']]]};
+ birlikte:['Meydan','sor',[['meydan','Meydan','sor'],['sor','Soru Sor'],['oneri','Öneriler','yildiz'],['kardeslik','Kardeşlik','ahlak'],['indir','Android uygulaması','yildiz']]]};
+SAYFA.indir=()=>{const l=(window.BES_APK?[]:window.APKLAR||[]).filter(x=>/^[^\/\\]+\.apk$/i.test(x.dosya||''));
+ const uzaktan=sunucu('oneri').filter(x=>x.kategori==='APK'&&/^https:\/\//.test(x.kaynak||''));
+ const kart=(ad,a,href)=>`<div class="kutu"><b>${kac(ad)}</b><p>${kac(a||'')}</p><a class="kutu satir hatir" href="${href}" download>İndir</a></div>`;
+ return baslik('yildiz','Android uygulaması')+(window.BES_APK?'<p>Zaten Android uygulamasını kullanıyorsun. Yeni sürüm çıkarsa buradan indirebilirsin.</p>':'<p>Telefonuna APK olarak kurabilirsin.</p>')+
+ [...uzaktan.map(x=>kart(x.baslik,x.metin,kac(x.kaynak))),...l.map(x=>kart(x.ad,x.aciklama,'apk/'+encodeURIComponent(x.dosya)))].join('')+
+ '<div class="kutu"><b>Nasıl kurulur?</b><ol><li>“İndir”e dokun.</li><li>İnen dosyayı aç.</li><li>Android “bilinmeyen uygulama” izni isterse, dosyayı açtığın uygulamaya izin ver.</li><li>“Yükle”ye dokun.</li></ol><p>Play Store dışından yüklenen her uygulamada Android uyarı gösterebilir. Dosyayı yalnız bu siteden indir.</p></div>'};
 const izgara=kartlar=>{const g=sunucu('gizle').map(x=>x.baslik);return `<div class="izgara">${kartlar.filter(x=>!g.includes(x[0])).map(([y,ad,s],i)=>`<a class="kutu" style="--r:${RENK[i%6]}" href="#${y}">${simge(s||y)}${ad}${y==='sor'?' <b id="yeni"></b>':''}</a>`).join('')}</div>`};
-for(const [k,[ad,ik,kartlar]] of Object.entries(KAPILAR))SAYFA[k]=()=>baslik(ik,ad)+izgara(kartlar)+(k==='kesfet'?sunucu('bolum').map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join(''):'');
+for(const [k,[ad,ik,kartlar]] of Object.entries(KAPILAR))SAYFA[k]=()=>baslik(ik,ad)+izgara(kartlar)+(k==='kesfet'?sunucu('bolum').filter(b=>!(b.kategori||'').startsWith('sayfa')).map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join(''):'');
 const kapilar=()=>`<div class="izgara">${Object.entries(KAPILAR).map(([k,[ad,ik]],i)=>`<a class="kutu" style="--r:${RENK[i]}" href="#${k}">${simge(ik)}${ad}</a>`).join('')}</div>`;
 
 // ---------- Sıradaki vakit ve plan ----------

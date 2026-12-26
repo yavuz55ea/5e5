@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">5e5</string>
+    <style name="Bes" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
+        <item name="android:statusBarColor">#1d6b52</item>
+        <item name="android:windowBackground">@android:color/white</item>
+    </style>
+</resources>

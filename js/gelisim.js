@@ -1,5 +1,5 @@
 // Gelişim paneli, Neden Önemli, peygamberler, dualar, dertlere göre ayetler, yöneticiden mesajlar
-const INCELE='<small>Yeni öğrenenler için sade anlatım. Bir din görevlisinin kontrolünü bekliyor.</small>';
+const INCELE='<small>Yeni öğrenenler için sade anlatım.</small>';
 const gunSayi=s=>Math.floor(Date.parse(s+'T12:00:00Z')/864e5), gunYaz=n=>new Date(n*864e5).toISOString().slice(0,10);
 
 // ---------- Gelişim ----------
@@ -49,7 +49,7 @@ onemli(n){const l=GELISIM.onemli,x=l[n-1],okunan=jOku('okunan',[]);
  return baslik('neden',kac(ad))+`<a href="#onemli"><u>Tüm konular</u></a><div class="kutu"><b>${kac(kisa)}</b></div><div class="kutu">${kac(acik)}</div><div class="kutu"><u>Örnek:</u> ${kac(ornek)}</div><div class="kutu">${ayet(a)}</div><div class="kutu"><b>Bugün ne yapabilirim?</b><p>${kac(bugun)}</p></div><button data-okudum="${kac(ad)}" aria-pressed="${okunan.includes(ad)}">${okunan.includes(ad)?'✓ Okudum':'Okudum'}</button>`+(l[n]?`<a class="kutu" href="#onemli-${n+1}">Sıradaki: ${kac(l[n][0])}</a>`:'')+INCELE},
 peygamber(){return baslik('kuran','Peygamberimiz (s.a.v.)')+GELISIM.hayat.map(([b,m])=>acilir(b,`<p>${kac(m)}</p>`)).join('')+INCELE},
 kissa(){return baslik('kuran','Peygamber Kıssaları')+GELISIM.kissa.map(([ad,m,ders,yer])=>acilir(ad,`<p>${kac(m)}</p><p><b>Ders:</b> ${kac(ders)}</p><small>Kur’an’da: ${kac(yer)}</small>`)).join('')+INCELE},
-dua(){return baslik('sure','Günlük Dualar')+GELISIM.dua.map(([b,o,a])=>acilir(b,`<p><b>${kac(o)}</b></p><p>${kac(a)}</p>`)).join('')+'<small>Okunuşlar henüz harf harf kontrol edilmedi; bir bilenden dinle.</small>'},
+dua(){return baslik('sure','Günlük Dualar')+GELISIM.dua.map(([b,o,a])=>acilir(b,`<p><b>${kac(o)}</b></p><p>${kac(a)}</p>`)).join('')},
 dert(n){const x=GELISIM.dert[n-1];
  if(!x)return baslik('ahlak','Bugün nasılsın?')+'<div class="izgara">'+GELISIM.dert.map((d,i)=>`<a class="kutu" style="--r:${RENK[i%6]}" href="#dert-${i+1}">${kac(d[0])}</a>`).join('')+'</div>';
  return baslik('ahlak',kac(x[0]))+`<a href="#dert"><u>Geri</u></a><div class="kutu">${kac(x[1])}</div>`+x[2].map(a=>`<div class="kutu"><p data-metin>${kac(a[1])}</p><small data-kaynak>${kac(a[0])}, Elmalılı meali</small>${paylasDugme('Ayet')}</div>`).join('')},

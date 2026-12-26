@@ -46,7 +46,7 @@ ana(){const gizli=sunucu('gizle').map(x=>x.baslik);
  <div class="kutu"><b>Günün ayeti</b><p>${kac(a[1])}</p><small>${kac(a[0])}</small></div>
  <div class="kutu"><b>Günün hadisi</b><p>${kac(h[0])}</p><small>${kac(h[1])}</small></div>
  <div class="izgara">${k.map(([y,ad],i)=>`<a class="kutu" style="--r:${RENK[i%6]}" href="#${y}">${simge(y==='sor'?'sor':y)}${ad}${y==='sor'?' <b id="yeni"></b>':''}</a>`).join('')}</div>
- ${sunucu('bolum').map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join('')}
+ ${sunucu('bolum').filter(b=>!(b.kategori||'').startsWith('sayfa')).map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join('')}
  <a class="kutu satir" href="#favori">${simge('yildiz')} Favoriler</a><a class="kutu satir" href="#ayar">${simge('ev')} Ayarlar</a>`},
 abdest(){return baslik('abdest','Abdest')+'<h2>Resimli anlatım</h2><div class="kutu" id="resimli" data-tur="abdest"></div>'+rehber(t=>abdestMi(t)&&!t.includes('bozan'))+
  `<h2>Bozar mı, bozmaz mı?</h2><input id="ara" type="search" placeholder="Yaz: uyumak, kan, gülmek" aria-label="Ara"><div id="sonuc"></div>
@@ -59,8 +59,8 @@ kuran(n){const git=()=>'';if(!window.KURAN){const s=document.createElement('scri
  yaz('sure',n);return baslik('kuran',s[0])+'<a href="#kuran">Sure listesi</a>'+s[1].map((v,i)=>`<div class="kutu"><div class="ar">${v[0]}</div>${i+1}. <span data-metin>${kac(v[1])}</span><br><small data-kaynak hidden>${s[0]} ${i+1}. ayet, Elmalılı meali</small>${yildiz('ayet:'+n+':'+(i+1))} ${paylasDugme('Ayet')}</div>`).join('')},
 sure(){return baslik('sure','Namaz Sureleri')+SORULAR.surahs.map(([a,ar,m])=>acilir(a,`<div class="ar">${ar}</div><p>${kac(m)}</p>`,'sure:'+a)).join('')},
 neden(){const l=ICERIK.sorular.concat(sunucu('soru').map(x=>[x.kategori||'Diğer',x.baslik,'',x.metin,'',null])),kat=['Tümü',...new Set(l.map(x=>x[0]))];
- return baslik('neden','Neden?')+`<input id="qara" type="search" placeholder="${l.length} soru içinde ara" aria-label="Soru ara"><div class="satir">${kat.map(k=>`<button data-kat="${kac(k)}" aria-pressed="${k===seciliKat}">${kac(k)}</button>`).join('')}</div>`+l.map(x=>`<div class="soru" data-k="${kac(x[0])}">${acilir(x[1],cevapHtml(x),'soru:'+x[1])}</div>`).join('')+'<small>Açıklamalar yeni öğrenenler için sade dille yazıldı. Bir din görevlisinin kontrolünü bekliyor.</small>'},
-farz(){return baslik('farz','32 Farz')+FARZ.map(([b,l])=>acilir(b,liste(l))).join('')+'<small>6 + 5 + 4 + 3 + 2 + 12 = 32. Kontrol bekliyor.</small>'},
+ return baslik('neden','Neden?')+`<input id="qara" type="search" placeholder="${l.length} soru içinde ara" aria-label="Soru ara"><div class="satir">${kat.map(k=>`<button data-kat="${kac(k)}" aria-pressed="${k===seciliKat}">${kac(k)}</button>`).join('')}</div>`+l.map(x=>`<div class="soru" data-k="${kac(x[0])}">${acilir(x[1],cevapHtml(x),'soru:'+x[1])}</div>`).join('')+'<small>Açıklamalar yeni öğrenenler için sade dille yazıldı.</small>'},
+farz(){return baslik('farz','32 Farz')+FARZ.map(([b,l])=>acilir(b,liste(l))).join('')+'<small>6 + 5 + 4 + 3 + 2 + 12 = 32.</small>'},
 ahlak(n){const x=ICERIK.ahlak[n-1];
  if(!x)return baslik('ahlak','Güzel Ahlak')+'<p>Bir konu seç.</p><div class="izgara">'+ICERIK.ahlak.map((y,i)=>`<a class="kutu" style="--r:${RENK[i%6]}" href="#ahlak-${i+1}">${kac(y[0])}</a>`).join('')+'</div>';
  return baslik('ahlak',x[0])+`<a href="#ahlak">Tüm konular</a><h2>Nedir?</h2><div class="kutu">${kac(x[1])}</div><h2>Nasıl yaparım?</h2><div class="kutu">${kac(x[2])}</div><h2>Örnek</h2><div class="kutu">${kac(x[3])}</div><h2>Ayet</h2><div class="kutu">${ayet(x[4])}</div>`+(ICERIK.ahlak[n]?`<a class="kutu" href="#ahlak-${n+1}">Sıradaki: ${kac(ICERIK.ahlak[n][0])}</a>`:'')},

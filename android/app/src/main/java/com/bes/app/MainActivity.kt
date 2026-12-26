@@ -1,0 +1,133 @@
+package com.bes.app
+
+import android.app.Activity
+import android.content.Intent
+import android.net.Uri
+import android.os.Bundle
+import android.util.Base64
+import android.webkit.JavascriptInterface
+import android.webkit.ValueCallback
+import android.webkit.WebChromeClient
+import android.webkit.WebView
+import android.webkit.WebViewClient
+import android.widget.Toast
+
+private const val KAYDET = 1
+private const val SEC = 2
+private const val KOK = "file:///android_asset/www/"
+
+class MainActivity : Activity() {
+    private lateinit var web: WebView
+    private var bekleyen: ByteArray? = null
+    private var dosyaSonucu: ValueCallback<Array<Uri>>? = null
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        web = WebView(this)
+        web.settings.javaScriptEnabled = true
+        web.settings.domStorageEnabled = true
+        web.settings.allowContentAccess = false
+        web.settings.allowFileAccess = false
+        web.addJavascriptInterface(Kopru(), "BESAndroid")
+
+        web.setWebViewClient(object : WebViewClient() {
+            // Uygulamanın kendi sayfaları içeride; diğer her bağlantı tarayıcıda açılır.
+            @Suppress("OverridingDeprecatedMember", "DEPRECATION")
+            override fun shouldOverrideUrlLoading(view: WebView, url: String): Boolean {
+                if (url.startsWith(KOK)) return false
+                if (url.startsWith("https://")) {
+                    try {
+                        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+                    } catch (e: Exception) {
+                        bildir("Bağlantı açılamadı.")
+                    }
+                }
+                return true
+            }
+        })
+
+        web.setWebChromeClient(object : WebChromeClient() {
+            override fun onShowFileChooser(
+                view: WebView,
+                callback: ValueCallback<Array<Uri>>,
+                params: FileChooserParams
+            ): Boolean {
+                dosyaSonucu?.onReceiveValue(null)
+                dosyaSonucu = callback
+                val i = Intent(Intent.ACTION_GET_CONTENT)
+                i.type = "*/*"
+                i.addCategory(Intent.CATEGORY_OPENABLE)
+                return try {
+                    startActivityForResult(i, SEC)
+                    true
+                } catch (e: Exception) {
+                    dosyaSonucu = null
+                    false
+                }
+            }
+        })
+
+        setContentView(web)
+        if (savedInstanceState == null || web.restoreState(savedInstanceState) == null) {
+            web.loadUrl(KOK + "index.html")
+        }
+    }
+
+    inner class Kopru {
+        @JavascriptInterface
+        fun kaydet(ad: String, tur: String, veri: String) {
+            val baytlar = Base64.decode(veri, Base64.DEFAULT)
+            runOnUiThread {
+                bekleyen = baytlar
+                val i = Intent(Intent.ACTION_CREATE_DOCUMENT)
+                i.addCategory(Intent.CATEGORY_OPENABLE)
+                i.type = tur.substringBefore(';')
+                i.putExtra(Intent.EXTRA_TITLE, ad)
+                try {
+                    startActivityForResult(i, KAYDET)
+                } catch (e: Exception) {
+                    bildir("Dosya kaydedilemedi.")
+                }
+            }
+        }
+    }
+
+    private fun bildir(metin: String) {
+        Toast.makeText(this, metin, Toast.LENGTH_LONG).show()
+    }
+
+    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
+        val uri = if (resultCode == RESULT_OK) data?.data else null
+        if (requestCode == SEC) {
+            dosyaSonucu?.onReceiveValue(if (uri == null) null else arrayOf(uri))
+            dosyaSonucu = null
+        }
+        if (requestCode == KAYDET) {
+            val veri = bekleyen
+            bekleyen = null
+            if (uri != null && veri != null) {
+                try {
+                    val cikis = contentResolver.openOutputStream(uri)!!
+                    try {
+                        cikis.write(veri)
+                    } finally {
+                        cikis.close()
+                    }
+                    bildir("Kaydedildi.")
+                } catch (e: Exception) {
+                    bildir("Dosya kaydedilemedi.")
+                }
+            }
+        }
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        web.saveState(outState)
+    }
+
+    @Deprecated("Deprecated in Java")
+    override fun onBackPressed() {
+        if (web.canGoBack()) web.goBack() else super.onBackPressed()
+    }
+}
