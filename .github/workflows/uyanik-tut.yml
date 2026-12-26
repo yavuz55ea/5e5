@@ -10,4 +10,5 @@ jobs:
   oku:
     runs-on: ubuntu-latest
     steps:
-      - run: curl -fsS "https://kbdcwibznxtcfequmiop.supabase.co/rest/v1/icerik?select=id&limit=1" -H "apikey: sb_publishable_PnAkUq39jo8HTGRxi_Dlfg_VoQdgMag"
+      - run: |
+          curl -fsS "https://kbdcwibznxtcfequmiop.supabase.co/rest/v1/icerik?select=id&limit=1" -H "apikey: sb_publishable_PnAkUq39jo8HTGRxi_Dlfg_VoQdgMag"
