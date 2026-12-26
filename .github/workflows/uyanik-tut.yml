@@ -1,0 +1,13 @@
+# Supabase ücretsiz projesi duraklamasın diye günde bir kez küçük bir okuma yapar.
+# GitHub deposunda .github/workflows/uyanik-tut.yml olarak kaydet.
+# Depoda uzun süre hiç değişiklik olmazsa GitHub zamanlanmış işleri kapatabilir; Actions sekmesinden yeniden aç.
+name: supabase-uyanik
+on:
+  schedule:
+    - cron: "17 6 * * *"
+  workflow_dispatch:
+jobs:
+  oku:
+    runs-on: ubuntu-latest
+    steps:
+      - run: curl -fsS "https://kbdcwibznxtcfequmiop.supabase.co/rest/v1/icerik?select=id&limit=1" -H "apikey: sb_publishable_PnAkUq39jo8HTGRxi_Dlfg_VoQdgMag"
