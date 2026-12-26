@@ -1,0 +1,16 @@
+5e5 - HTML sürümü
+Açmak için: klasörü zipten çıkar, index.html dosyasına çift tıkla.
+
+index.html      giriş sayfası
+css/style.css   görünüm
+js/app.js       sayfalar
+js/icons.js     el çizimi simgeler
+js/vakit.js     namaz vakti hesabı
+data/           rehber, sorular, ahlak ayetleri, Kur'an
+
+Not: Dinî içerik yayından önce bilen birine okutulmalı. Elmalılı meal metninin kullanım hakkı doğrulanmadı.
+
+TELEFONDA KULLANMA (site internete konunca)
+Android/Chrome: adresi aç > üç nokta > Ana ekrana ekle.
+iPhone/Safari: adresi aç > Paylaş > Ana Ekrana Ekle.
+İlk açılıştan sonra internetsiz de çalışır (soru gönderme ve yeni içerik hariç).
