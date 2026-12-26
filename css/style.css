@@ -51,3 +51,14 @@ button{touch-action:manipulation}
 .duzdugme{font-size:15px;min-height:34px;padding:2px 12px;margin:2px 6px 2px 0;background:#f6e3b4;color:#24302b}.gizlenmis{opacity:.35}.ekle-cubugu{margin:6px 0}
 .sekmeler{position:sticky;top:0;z-index:4;background:var(--kagit);display:flex;flex-wrap:wrap;gap:6px;padding:8px 0}.sekmeler button{font-size:18px}.genis main{max-width:980px}#onizleme{width:100%;max-width:420px;height:75vh;border:3px solid var(--cizgi);border-radius:22px;display:block;margin:0 auto;background:var(--kagit)}.sayilar{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}.sayilar button{margin:0;padding:18px}.sayilar b{display:block;font-size:42px}
 .oge-gizli{display:none!important}
+
+#alt{position:fixed;left:0;right:0;bottom:0;z-index:6;display:grid;grid-template-columns:repeat(5,1fr);background:var(--kart);border-top:2.5px solid var(--cizgi);padding:4px 2px calc(4px + env(safe-area-inset-bottom,0px))}
+#alt a{display:flex;flex-direction:column;align-items:center;font-size:14px;line-height:1.2;padding:4px 0;border-radius:12px;min-width:0}
+#alt svg.i{width:28px;height:28px}
+#alt a[aria-current]{background:var(--vurgu);color:var(--kagit)}
+body:has(#alt:not([hidden])) main{padding-bottom:110px}
+.sira{display:flex;gap:14px;align-items:center;margin:8px 0;padding:10px 16px}.sira small{font-size:16px;line-height:1.3}.sira i{font-style:normal}
+.tanit-satir{display:flex;gap:14px;align-items:center;text-align:left;width:100%}.tanit .tanit-satir svg.i{width:40px;height:40px}
+.kurulum-secim{display:flex;flex-direction:column;gap:10px;width:100%}.tanit select{width:100%;font-size:22px}
+button[aria-pressed="true"] small{color:var(--kagit)}
+.ust>span{display:flex;gap:6px}.ust>span a{white-space:nowrap}

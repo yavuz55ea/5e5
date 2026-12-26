@@ -12,9 +12,24 @@ SAYFA.indir=()=>{const l=(window.BES_APK?[]:window.APKLAR||[]).filter(x=>/^[^\/\
  return baslik('yildiz','Android uygulaması')+(window.BES_APK?'<p>Zaten Android uygulamasını kullanıyorsun. Yeni sürüm çıkarsa buradan indirebilirsin.</p>':'<p>Telefonuna APK olarak kurabilirsin.</p>')+
  [...uzaktan.map(x=>kart(x.baslik,x.metin,kac(x.kaynak))),...l.map(x=>kart(x.ad,x.aciklama,'apk/'+encodeURIComponent(x.dosya)))].join('')+
  '<div class="kutu"><b>Nasıl kurulur?</b><ol><li>“İndir”e dokun.</li><li>İnen dosyayı aç.</li><li>Android “bilinmeyen uygulama” izni isterse, dosyayı açtığın uygulamaya izin ver.</li><li>“Yükle”ye dokun.</li></ol><p>Play Store dışından yüklenen her uygulamada Android uyarı gösterebilir. Dosyayı yalnız bu siteden indir.</p></div>'};
-const izgara=kartlar=>{const g=sunucu('gizle').map(x=>x.baslik);return `<div class="izgara">${kartlar.filter(x=>!g.includes(x[0])).map(([y,ad,s],i)=>`<a class="kutu" style="--r:${RENK[i%6]}" href="#${y}">${simge(s||y)}${ad}${y==='sor'?' <b id="yeni"></b>':''}</a>`).join('')}</div>`};
-for(const [k,[ad,ik,kartlar]] of Object.entries(KAPILAR))SAYFA[k]=()=>baslik(ik,ad)+izgara(kartlar)+(k==='kesfet'?sunucu('bolum').filter(b=>!(b.kategori||'').startsWith('sayfa')).map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join(''):'');
-const kapilar=()=>`<div class="izgara">${Object.entries(KAPILAR).map(([k,[ad,ik]],i)=>`<a class="kutu" style="--r:${RENK[i]}" href="#${k}">${simge(ik)}${ad}</a>`).join('')}</div>`;
+// Her bölüm: başlıklar altında, ne işe yaradığı yazılı satırlar
+const ACIKLAMA={yol:'Her gün küçük bir ders',tamnamaz:'Şartlarıyla namaz, baştan sona',abdest:'Nasıl alınır, ne bozar',temizlik:'Boy abdesti ve toprakla abdest',namaz:'Çizimlerle adım adım',ozel:'Cuma, bayram, cenaze, yolculuk',kuran:'Tamamı ve meali',sure:'Namazda okunan sureler',farz:'Kısaca 32 farz',ahlak:'Güzel davranışlar ve örnekleri',esma:'Allah’ın güzel isimleri',sozluk:'Farz, vacip, sünnet ne demek',test:'Öğrendiğini dene',
+ takip:'Bugün kıldıklarını işaretle',plan:'Hangi namazı ne zaman kılacaksın',zikir:'Sayarak zikir',yanildim:'Ne oldu seç, çözümü gör',gelisim:'Serin, hedefin ve grafiklerin',hatim:'Cüz cüz hatmini izle',hesap:'Borcunu tahmin et',kaza:'Kıldıkça düş',oruc:'İftar, sahur ve oruç takibi',teravih:'Kılınışı ve rekât sayacı',gunler:'Kandil ve bayram tarihleri',
+ neden:'Aklındaki sorulara cevaplar',onemli:'İman, namaz, oruç neden önemli',dert:'Haline uygun ayetler',peygamber:'Hayatı, kısa bölümlerle',kissa:'Peygamber kıssaları',dua:'Günlük hayatta okunanlar',
+ meydan:'İsimsiz soru, sohbet, anket',sor:'Yöneticiye soru gönder',oneri:'Kitap ve bağlantılar',kardeslik:'Arayı güzelleştiren görevler',indir:'Telefonuna APK olarak kur'};
+const GRUPLAR={ogren:[['Namaza başlangıç',['yol','tamnamaz','namaz','abdest','temizlik','ozel']],['Kur’an',['kuran','sure']],['Bilgi',['farz','ahlak','esma','sozluk','test']]],
+ ibadet:[['Her gün',['takip','plan','zikir','yanildim']],['İlerlemem',['gelisim','hatim','hesap','kaza']],['Özel zamanlar',['oruc','teravih','gunler']]],
+ kesfet:[['Merak ettiklerin',['neden','onemli','dert']],['Okumalık',['peygamber','kissa','dua']]],
+ birlikte:[['Birlikte',['meydan','sor','kardeslik','oneri','indir']]]};
+const liste2=(k,kartlar)=>{const g=sunucu('gizle').map(x=>x.baslik);return GRUPLAR[k].map(([baslikAdi,sirali])=>{
+ const l=sirali.map(y=>kartlar.find(x=>x[0]===y)).filter(x=>x&&!g.includes(x[0]));
+ return l.length?`<h2>${baslikAdi}</h2>`+l.map(([y,ad,s])=>`<a class="kutu sira" href="#${y}">${simge(s||y)}<span><b>${ad}${y==='sor'?' <i id="yeni"></i>':''}</b><small>${ACIKLAMA[y]||''}</small></span></a>`).join(''):''}).join('')};
+for(const [k,[ad,ik,kartlar]] of Object.entries(KAPILAR))SAYFA[k]=()=>baslik(ik,ad)+liste2(k,kartlar)+(k==='kesfet'?sunucu('bolum').filter(b=>!(b.kategori||'').startsWith('sayfa')).map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join(''):'');
+
+// ---------- Alttaki menü ----------
+function altCiz(){const n=document.getElementById('alt');if(!n)return;const s=sayfaAdi()||'ana';
+ const nerede=KAPILAR[s]?s:Object.keys(KAPILAR).find(k=>KAPILAR[k][2].some(x=>x[0]===s))||(s==='ana'?'ana':'');
+ n.hidden=false;n.innerHTML=[['ana','Bugün','ev'],...Object.entries(KAPILAR).map(([k,[ad,ik]])=>[k,ad,ik])].map(([k,ad,ik])=>`<a href="#${k}"${k===nerede?' aria-current="page"':''}>${simge(ik)}<span>${ad}</span></a>`).join('')}
 
 // ---------- Sıradaki vakit ve plan ----------
 const PLANVAKIT=[['Sabah',0],['Öğle',2],['İkindi',3],['Akşam',4],['Yatsı',5]];
@@ -22,7 +37,7 @@ const planCumle=ad=>{const p=String(jOku('plan',{})[ad]||'').trim();return p?`${
 function sonrakiVakit(simdi=Date.now()){for(let k=0;k<2;k++){const g=gunStr(-k),t=vakitler(g);for(const [ad,i] of PLANVAKIT){const an=Date.parse(g+'T'+t[i]+':00+03:00');if(an>simdi)return {ad,saat:t[i],kalan:an-simdi}}}}
 function sonrakiCiz(){const d=document.getElementById('sonraki');if(!d)return;const s=sonrakiVakit();if(!s)return;
  const dk=Math.ceil(s.kalan/60000),sure=dk>=60?`${dk/60|0} saat ${dk%60} dk`:`${dk} dk`,plan=planCumle(s.ad);
- d.innerHTML=`<small>Sıradaki vakit</small><div class="sayac">${s.ad} ${s.saat}</div><p>${sure} kaldı</p>${plan?`<p><i>“${kac(plan)}”</i></p>`:'<a href="#plan"><u>Ne zaman kılacağını planla</u></a>'}`}
+ d.innerHTML=`<small>Sıradaki vakit · ${kac(sehir)} · <a href="#ayar"><u>değiştir</u></a></small><div class="sayac">${s.ad} ${s.saat}</div><p>${sure} kaldı</p>${plan?`<p><i>“${kac(plan)}”</i></p>`:'<a href="#plan"><u>Ne zaman kılacağını planla</u></a>'}`}
 setInterval(sonrakiCiz,20000);
 
 // ---------- 40 günlük yol: [başlık, ders, sayfa, uygulama, soru] ----------
@@ -120,5 +135,6 @@ app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return
 app.addEventListener('change',e=>{if(e.target.matches('[data-onayk]'))app.querySelector('[data-onayver]').disabled=[...app.querySelectorAll('[data-onayk]')].some(c=>!c.checked)});
 app.addEventListener('input',e=>{const a=e.target.dataset?.plan;if(a){const p=jOku('plan',{});p[a]=e.target.value;jYaz('plan',p)}});
 
-function bugunCiz(){const s=sayfaAdi();sonrakiCiz();
+function bugunCiz(){const s=sayfaAdi();sonrakiCiz();altCiz();
+ if(s==='ayar')app.querySelector('h1')?.insertAdjacentHTML('afterend',`<h2>Şehir</h2><select id="sehir" aria-label="Şehir">${REHBER.cities.map(c=>`<option${c[0]===sehir?' selected':''}>${c[0]}</option>`).join('')}</select>`);
  if(s==='ayar')app.insertAdjacentHTML('beforeend','<a class="kutu satir" href="#kur">Ana ekrana ekle</a><h2>Sunucudaki verilerim</h2><div class="kutu"><p>Meydan’a yazdıkların ve oyların.</p><div class="satir"><button data-verilerim>Verilerimi indir</button><button data-verisil>Meydan verilerimi sil</button></div><p id="vdurum" aria-live="polite"></p></div>')}
