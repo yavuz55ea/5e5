@@ -1,0 +1,31 @@
+name: APK derle
+on:
+  workflow_dispatch:
+  push:
+    paths: ["android/**", "js/**", "css/**", "data/**", "index.html"]
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Araçları kur
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y aapt apksigner zipalign android-sdk-platform-23 dalvik-exchange
+          curl -sSLfo kotlin.zip https://github.com/JetBrains/kotlin/releases/download/v2.0.21/kotlin-compiler-2.0.21.zip
+          unzip -q kotlin.zip -d "$RUNNER_TEMP"
+      - name: İmzalı APK derle
+        env:
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+        run: |
+          test -n "$KEYSTORE_BASE64" || { echo "KEYSTORE_BASE64 secret'i eklenmemiş"; exit 1; }
+          echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/5e5.jks"
+          SURUM=$((GITHUB_RUN_NUMBER + 1))
+          KEYSTORE="$RUNNER_TEMP/5e5.jks" KT="$RUNNER_TEMP/kotlinc" SURUM_KOD=$SURUM SURUM_AD=1.$SURUM bash android/build.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: 5e5-apk
+          path: android/out/5e5.apk
