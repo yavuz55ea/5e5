@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">5e5</string>
+    <color name="zemin">#0e1526</color>
     <style name="Bes" parent="@android:style/Theme.DeviceDefault.Light.NoActionBar">
-        <item name="android:statusBarColor">#1d6b52</item>
-        <item name="android:windowBackground">@android:color/white</item>
+        <item name="android:statusBarColor">#0e1526</item>
+        <item name="android:windowBackground">@color/zemin</item>
     </style>
 </resources>

@@ -2,10 +2,10 @@
 
 // ---------- Dört kapı ----------
 const KAPILAR={
- ogren:['Öğren','kuran',[['yol','40 Günlük Yol','kuran'],['tamnamaz','Baştan Sona Namaz','namaz'],['abdest','Abdest'],['temizlik','Gusül ve Teyemmüm','abdest'],['namaz','Resimli Namaz','namaz'],['ozel','Özel Namazlar','namaz'],['kuran','Kur’an'],['sure','Namaz Sureleri'],['farz','32 Farz'],['ahlak','Güzel Ahlak'],['esma','Esmâ-i Hüsnâ','yildiz'],['sozluk','Dinî Sözlük','kuran'],['test','Mini Test','neden']]],
- ibadet:['İbadetim','farz',[['gelisim','Gelişimim','yildiz'],['takip','Namaz Takibi','farz'],['plan','Namaz Planım','namaz'],['hatim','Hatim Takibi','kuran'],['oruc','Oruç ve Ramazan','yildiz'],['teravih','Teravih','yildiz'],['yanildim','Namazda Yanıldım','neden'],['zikir','Zikirmatik','ahlak'],['hesap','Kaza Hesapla','farz'],['kaza','Kaza Sayacı','farz'],['gunler','Dini Günler','yildiz']]],
+ ogren:['Öğren','kuran',[['yol','40 Günlük Yol','kuran'],['tamnamaz','Baştan Sona Namaz','namaz'],['abdest','Abdest'],['temizlik','Gusül ve Teyemmüm','abdest'],['namaz','Resimli Namaz','namaz'],['ozel','Özel Namazlar','namaz'],['kuran','Kur’an'],['sure','Namaz Sureleri'],['farz','32 Farz'],['ahlak','Güzel Ahlak'],['esma','Esmâ-i Hüsnâ','yildiz'],['sozluk','Dinî Sözlük','kuran'],['test','Mini Test','neden'],['elifba','Elifba','kuran'],['cocuk','Çocuk Bölümü','yildiz']]],
+ ibadet:['İbadetim','farz',[['gelisim','Gelişimim','yildiz'],['takip','Namaz Takibi','farz'],['plan','Namaz Planım','namaz'],['hatim','Hatim Takibi','kuran'],['oruc','Oruç ve Ramazan','yildiz'],['teravih','Teravih','yildiz'],['yanildim','Namazda Yanıldım','neden'],['zikir','Zikirmatik','ahlak'],['hesap','Kaza Hesapla','farz'],['kaza','Kaza Sayacı','farz'],['gunler','Dini Günler','yildiz'],['bildirim','Vakit Bildirimi','yildiz'],['imsakiye','İmsakiye','yildiz'],['zekat','Zekât ve Fitre','farz'],['cami','Yakındaki Camiler','namaz']]],
  kesfet:['Keşfet','neden',[['neden','Neden?'],['onemli','Neden Önemli?','neden'],['dert','Bugün nasılsın?','ahlak'],['peygamber','Peygamberimiz','kuran'],['kissa','Kıssalar','kuran'],['dua','Günlük Dualar','sure']]],
- birlikte:['Meydan','sor',[['meydan','Meydan','sor'],['sor','Soru Sor'],['oneri','Öneriler','yildiz'],['kardeslik','Kardeşlik','ahlak'],['indir','Android uygulaması','yildiz']]]};
+ birlikte:['Meydan','sor',[['meydan','Meydan','sor'],['sor','Soru Sor'],['oneri','Öneriler','yildiz'],['kardeslik','Kardeşlik','ahlak'],['indir','Android uygulaması','yildiz'],['ortak','Ortak Hatim','kuran'],['paylas','Paylaş','sor'],['neyeni','Yenilikler','yildiz']]]};
 SAYFA.indir=()=>{const l=(window.BES_APK?[]:window.APKLAR||[]).filter(x=>/^[^\/\\]+\.apk$/i.test(x.dosya||''));
  const uzaktan=sunucu('oneri').filter(x=>x.kategori==='APK'&&/^https:\/\//.test(x.kaynak||''));
  const kart=(ad,a,href)=>`<div class="kutu"><b>${kac(ad)}</b><p>${kac(a||'')}</p><a class="kutu satir hatir" href="${href}" download>İndir</a></div>`;
@@ -13,16 +13,17 @@ SAYFA.indir=()=>{const l=(window.BES_APK?[]:window.APKLAR||[]).filter(x=>/^[^\/\
  [...uzaktan.map(x=>kart(x.baslik,x.metin,kac(x.kaynak))),...l.map(x=>kart(x.ad,x.aciklama,'apk/'+encodeURIComponent(x.dosya)))].join('')+
  '<div class="kutu"><b>Nasıl kurulur?</b><ol><li>“İndir”e dokun.</li><li>İnen dosyayı aç.</li><li>Android “bilinmeyen uygulama” izni isterse, dosyayı açtığın uygulamaya izin ver.</li><li>“Yükle”ye dokun.</li></ol><p>Play Store dışından yüklenen her uygulamada Android uyarı gösterebilir. Dosyayı yalnız bu siteden indir.</p></div>'};
 // Her bölüm: başlıklar altında, ne işe yaradığı yazılı satırlar
-const ACIKLAMA={yol:'Her gün küçük bir ders',tamnamaz:'Şartlarıyla namaz, baştan sona',abdest:'Nasıl alınır, ne bozar',temizlik:'Boy abdesti ve toprakla abdest',namaz:'Çizimlerle adım adım',ozel:'Cuma, bayram, cenaze, yolculuk',kuran:'Tamamı ve meali',sure:'Namazda okunan sureler',farz:'Kısaca 32 farz',ahlak:'Güzel davranışlar ve örnekleri',esma:'Allah’ın güzel isimleri',sozluk:'Farz, vacip, sünnet ne demek',test:'Öğrendiğini dene',
+const ACIKLAMA={elifba:'Arap harfleri ve harekeler',cocuk:'Sade dersler ve küçük oyunlar',cami:'Haritada en yakın camiler',bildirim:'Hangi vakitte uyarılacağın',imsakiye:'Ramazan 2027 imsak ve iftar',zekat:'Ne kadar vereceğini hesapla',ortak:'Arkadaşlarla cüz paylaşımı',paylas:'Arkadaşına gönder, karekod',neyeni:'Bu sürümde neler değişti',yol:'Her gün küçük bir ders',tamnamaz:'Şartlarıyla namaz, baştan sona',abdest:'Nasıl alınır, ne bozar',temizlik:'Boy abdesti ve toprakla abdest',namaz:'Çizimlerle adım adım',ozel:'Cuma, bayram, cenaze, yolculuk',kuran:'Tamamı, Arapça',sure:'Namazda okunan sureler',farz:'Kısaca 32 farz',ahlak:'Güzel davranışlar ve örnekleri',esma:'Allah’ın güzel isimleri',sozluk:'Farz, vacip, sünnet ne demek',test:'Öğrendiğini dene',
  takip:'Bugün kıldıklarını işaretle',plan:'Hangi namazı ne zaman kılacaksın',zikir:'Sayarak zikir',yanildim:'Ne oldu seç, çözümü gör',gelisim:'Serin, hedefin ve grafiklerin',hatim:'Cüz cüz hatmini izle',hesap:'Borcunu tahmin et',kaza:'Kıldıkça düş',oruc:'İftar, sahur ve oruç takibi',teravih:'Kılınışı ve rekât sayacı',gunler:'Kandil ve bayram tarihleri',
  neden:'Aklındaki sorulara cevaplar',onemli:'İman, namaz, oruç neden önemli',dert:'Haline uygun ayetler',peygamber:'Hayatı, kısa bölümlerle',kissa:'Peygamber kıssaları',dua:'Günlük hayatta okunanlar',
  meydan:'İsimsiz soru, sohbet, anket',sor:'Yöneticiye soru gönder',oneri:'Kitap ve bağlantılar',kardeslik:'Arayı güzelleştiren görevler',indir:'Telefonuna APK olarak kur'};
-const GRUPLAR={ogren:[['Namaza başlangıç',['yol','tamnamaz','namaz','abdest','temizlik','ozel']],['Kur’an',['kuran','sure']],['Bilgi',['farz','ahlak','esma','sozluk','test']]],
- ibadet:[['Her gün',['takip','plan','zikir','yanildim']],['İlerlemem',['gelisim','hatim','hesap','kaza']],['Özel zamanlar',['oruc','teravih','gunler']]],
+const GRUPLAR={ogren:[['Namaza başlangıç',['yol','tamnamaz','namaz','abdest','temizlik','ozel']],['Kur’an',['elifba','kuran','sure']],['Bilgi',['farz','ahlak','esma','sozluk','test']],['Çocuklar',['cocuk']]],
+ ibadet:[['Her gün',['takip','plan','bildirim','zikir','cami','yanildim']],['İlerlemem',['gelisim','hatim','hesap','kaza']],['Özel zamanlar',['oruc','teravih','imsakiye','zekat','gunler']]],
  kesfet:[['Merak ettiklerin',['neden','onemli','dert']],['Okumalık',['peygamber','kissa','dua']]],
- birlikte:[['Birlikte',['meydan','sor','kardeslik','oneri','indir']]]};
+ birlikte:[['Birlikte',['meydan','sor','ortak','kardeslik','oneri']],['Uygulama',['paylas','indir','neyeni']]]};
 const liste2=(k,kartlar)=>{const g=sunucu('gizle').map(x=>x.baslik);return GRUPLAR[k].map(([baslikAdi,sirali])=>{
- const l=sirali.map(y=>kartlar.find(x=>x[0]===y)).filter(x=>x&&!g.includes(x[0]));
+ const bos={oneri:!sunucu('oneri').some(x=>x.kategori!=='APK'),ortak:!(+oku('hatimsay',0)>0),indir:!!window.BES_APK};
+ const l=sirali.map(y=>kartlar.find(x=>x[0]===y)).filter(x=>x&&!bos[x[0]]&&!g.includes(x[0]));
  return l.length?`<h2>${baslikAdi}</h2>`+l.map(([y,ad,s])=>`<a class="kutu sira" href="#${y}">${simge(s||y)}<span><b>${ad}${y==='sor'?' <i id="yeni"></i>':''}</b><small>${ACIKLAMA[y]||''}</small></span></a>`).join(''):''}).join('')};
 for(const [k,[ad,ik,kartlar]] of Object.entries(KAPILAR))SAYFA[k]=()=>baslik(ik,ad)+liste2(k,kartlar)+(k==='kesfet'?sunucu('bolum').filter(b=>!(b.kategori||'').startsWith('sayfa')).map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join(''):'');
 
@@ -42,7 +43,7 @@ setInterval(sonrakiCiz,20000);
 
 // ---------- 40 günlük yol: [başlık, ders, sayfa, uygulama, soru] ----------
 const YOL=[
-['Allah’ı tanı','İhlâs suresi Allah’ın bir olduğunu anlatır.','sure','İhlâs’ın mealini üç kez oku.','“Samed” sana ne anlatıyor?'],
+['Allah’ı tanı','İhlâs suresi Allah’ın bir olduğunu anlatır.','sure','İhlâs’ı üç kez oku, anlamına bak.','“Samed” sana ne anlatıyor?'],
 ['Abdestin farzları','Yüz, kollar, başı mesh ve ayaklar.','abdest','Bir kez yavaşça abdest al.','Hangi farz eksik kalırsa abdest olmaz?'],
 ['Abdesti bozanlar','Neyin bozup bozmadığını bilmek rahatlatır.','abdest','Arama kutusunda merak ettiğin iki şeyi ara.','Oturarak uyumak bozar mı?'],
 ['Fâtiha’ya başla','Her rekâtta okunur.','sure','İlk üç ayeti bir bilenden dinleyip tekrar et.','“Yalnız sana kulluk ederiz” ne demek?'],
@@ -76,7 +77,7 @@ const YOL=[
 ['Tövbe','Dönüş kapısı açık.','dert','Samimi bir tövbe et.','Kul hakkı için ne gerekir?'],
 ['Dua','Aracısız konuşmak.','kesfet','Kendi cümlelerinle dua et.','Ne için dua ettin?'],
 ['Gıybet','Kardeşliği yıpratır.','ahlak','Bugün kimse hakkında konuşma.','Zorlandığın an hangisiydi?'],
-['Kur’an okumak','Az ama her gün.','kuran','Bir sayfa meal oku.','Hangi ayet dikkatini çekti?'],
+['Kur’an okumak','Az ama her gün.','kuran','Bir sayfa Kur’an oku, anlamına bak.','Hangi ayet dikkatini çekti?'],
 ['Esmâ-i Hüsnâ','Allah’ı isimleriyle tanımak.','esma','Beş isim öğren.','Hangi isim seni rahatlattı?'],
 ['Zikir','Kalbi diri tutar.','zikir','33 kez “Sübhânallah” de.','Zikirde aklın nereye gitti?'],
 ['Kardeşlik','Selam ve hâl hatır.','kardeslik','Bir görevi yap.','Arası bozuk olduğun biri var mı?'],
@@ -101,7 +102,7 @@ async function takildiGonder(b){const k=b.closest('.takildi'),not=k.querySelecto
 const ONAY='2';
 const onayli=()=>oku('onay','')===ONAY;
 function onayKutu(){return `<div class="kutu"><b>Meydan kuralları</b>${liste(KURALLAR)}<b>Bilgilerin</b><p>Mesajların, oyların, şikâyetlerin ve Ayarlar’a adını yazdıysan adın sunucuda saklanır. Diğer kullanıcılar adını görmez; takma adınla veya “İsimsiz” görünürsün. <b>Yönetici, veri dosyasını indirdiğinde adını mesajların ve oylarınla birlikte görebilir.</b> Dinî konularda yazdıkların hassas bilgi sayılır. <a href="#gizlilik"><u>Gizlilik sayfası</u></a></p>
- <label class="onay"><input type="checkbox" data-onayk> Kuralları kabul ediyorum.</label><label class="onay"><input type="checkbox" data-onayk> Bu bilgilerin saklanmasına açık rıza veriyorum.</label><label class="onay"><input type="checkbox" data-onayk> 18 yaşından büyüğüm veya velim Meydan’ı kullandığımı biliyor.</label><button data-onayver disabled>Meydan’a gir</button></div>`}
+ <label class="onay"><input type="checkbox" data-onayk> Kuralları kabul ediyorum.</label><label class="onay"><input type="checkbox" data-onayk> Bu bilgilerin saklanmasına açık rıza veriyorum.</label><button data-onayver disabled>Meydan’a gir</button></div>`}
 // Ad ve onay zamanı yalnızca yöneticinin erişebildiği ayrı tabloda tutulur
 async function onayGonder(){if(!onayli()||!acik())return;const ad=oku('ad','').trim().slice(0,30);if(oku('onaygitti',null)===ad)return;
  try{await rpc('onay_ver',{p_ad:ad||null});yaz('onaygitti',ad)}catch(e){console.warn(e.message)}}
@@ -135,6 +136,6 @@ app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return
 app.addEventListener('change',e=>{if(e.target.matches('[data-onayk]'))app.querySelector('[data-onayver]').disabled=[...app.querySelectorAll('[data-onayk]')].some(c=>!c.checked)});
 app.addEventListener('input',e=>{const a=e.target.dataset?.plan;if(a){const p=jOku('plan',{});p[a]=e.target.value;jYaz('plan',p)}});
 
-function bugunCiz(){const s=sayfaAdi();sonrakiCiz();altCiz();
+function bugunCiz(){const s=sayfaAdi();sonrakiCiz();altCiz();yeniCiz();
  if(s==='ayar')app.querySelector('h1')?.insertAdjacentHTML('afterend',`<h2>Şehir</h2><select id="sehir" aria-label="Şehir">${REHBER.cities.map(c=>`<option${c[0]===sehir?' selected':''}>${c[0]}</option>`).join('')}</select>`);
  if(s==='ayar')app.insertAdjacentHTML('beforeend','<a class="kutu satir" href="#kur">Ana ekrana ekle</a><h2>Sunucudaki verilerim</h2><div class="kutu"><p>Meydan’a yazdıkların ve oyların.</p><div class="satir"><button data-verilerim>Verilerimi indir</button><button data-verisil>Meydan verilerimi sil</button></div><p id="vdurum" aria-live="polite"></p></div>')}

@@ -12,7 +12,7 @@ function seriler(t,bugun,kadin,hedef=5){const gunler=Object.keys(t).filter(d=>va
   if(vakitSayi(g)>=hedef){s++;rekor=Math.max(rekor,s)}else if(n!==son){if(s&&n-sonTelafi>=7)sonTelafi=n;else{s=0;sonTelafi=-99}}}
  return {simdi:s,rekor,telafi:s>0&&son-sonTelafi<7}}
 const seriHedef=()=>[1,3,5].includes(+oku('serihedef','5'))?+oku('serihedef','5'):5;
-const GOREV=['Bir vakti ilk vaktinde kıl.','Ailenden birine güzel bir söz söyle.','Bir sayfa meal oku.','33 kez “Elhamdülillah” de.','Bir “Neden Önemli?” konusu oku.','Küs olduğun veya aramadığın birine selam gönder.','Küçük bir sadaka ver.','Bir sureyi üç kez tekrar et.','Bugün kimsenin arkasından konuşma.','Uyumadan önce gününü düşün ve tövbe et.','Bir günlük dua ezberle.','Evde bir işi istenmeden yap.','Telefonsuz on dakika dua ve tefekkür et.','Güzel Ahlak’tan bir konu seç ve uygula.'];
+const GOREV=['Bir vakti ilk vaktinde kıl.','Ailenden birine güzel bir söz söyle.','Bir sayfa Kur’an oku, anlamına bak.','33 kez “Elhamdülillah” de.','Bir “Neden Önemli?” konusu oku.','Küs olduğun veya aramadığın birine selam gönder.','Küçük bir sadaka ver.','Bir sureyi üç kez tekrar et.','Bugün kimsenin arkasından konuşma.','Uyumadan önce gününü düşün ve tövbe et.','Bir günlük dua ezberle.','Evde bir işi istenmeden yap.','Telefonsuz on dakika dua ve tefekkür et.','Güzel Ahlak’tan bir konu seç ve uygula.'];
 const cubuk=(ad,deger,en)=>`<div class="cubuk"><span>${ad}</span><i><b style="width:${en?Math.min(100,Math.round(deger/en*100)):0}%"></b></i><em>${deger}/${en}</em></div>`;
 function panel(){const t=jOku('takip',{}),b=gunStr(),bn=gunSayi(b),kadin=cins==='1',hs=seriHedef(),{simdi,rekor,telafi}=seriler(t,b,kadin,hs),tamGun=Object.values(t).some(g=>vakitSayi(g)===5);
  const kayitli=Object.keys(t).filter(d=>vakitSayi(t[d])>0).sort(),ilk=kayitli[0];
@@ -52,7 +52,7 @@ kissa(){return baslik('kuran','Peygamber Kıssaları')+GELISIM.kissa.map(([ad,m,
 dua(){return baslik('sure','Günlük Dualar')+GELISIM.dua.map(([b,o,a])=>acilir(b,`<p><b>${kac(o)}</b></p><p>${kac(a)}</p>`)).join('')},
 dert(n){const x=GELISIM.dert[n-1];
  if(!x)return baslik('ahlak','Bugün nasılsın?')+'<div class="izgara">'+GELISIM.dert.map((d,i)=>`<a class="kutu" style="--r:${RENK[i%6]}" href="#dert-${i+1}">${kac(d[0])}</a>`).join('')+'</div>';
- return baslik('ahlak',kac(x[0]))+`<a href="#dert"><u>Geri</u></a><div class="kutu">${kac(x[1])}</div>`+x[2].map(a=>`<div class="kutu"><p data-metin>${kac(a[1])}</p><small data-kaynak>${kac(a[0])}, Elmalılı meali</small>${paylasDugme('Ayet')}</div>`).join('')},
+ return baslik('ahlak',kac(x[0]))+`<a href="#dert"><u>Geri</u></a><div class="kutu">${kac(x[1])}</div>`+x[2].map(a=>`<div class="kutu">${ayetKutu(a[0])}${paylasDugme('Ayet')}</div>`).join('')},
 mesaj(){const l=mesajlar();return baslik('sor','Mesajlar')+(l.map(mesajKart).join('')||'<p>Henüz mesaj yok.</p>')}
 });
 Object.assign(DEVAMAD,{gelisim:'Gelişimim',onemli:'Neden Önemli?',peygamber:'Peygamberimiz',kissa:'Kıssalar',dua:'Günlük Dualar'});

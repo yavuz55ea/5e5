@@ -8,8 +8,11 @@ SURUM_KOD=${SURUM_KOD:-1}; SURUM_AD=${SURUM_AD:-1.0}
 rm -rf $OUT; mkdir -p $OUT/assets/www/apk $OUT/classes
 cp -r $WEB/{index.html,css,js,data,simge,manifest.webmanifest} $OUT/assets/www/
 cp $WEB/apk/liste.js $OUT/assets/www/apk/
-rm -f $OUT/assets/www/js/{meydan-yonetim,panel}.js
-$KT/bin/kotlinc app/src/main/java/com/bes/app/*.kt -classpath $JAR -no-jdk -jvm-target 1.8 -Xlambdas=class -Xsam-conversions=class -Xstring-concat=inline -d $OUT/classes
+rm -f $OUT/assets/www/js/{meydan-yonetim,panel,kullanim-yonetim}.js
+mkdir -p $OUT/gen
+aapt package -f -m -J $OUT/gen -M app/src/main/AndroidManifest.xml -S app/src/main/res -I $JAR
+javac --release 8 -d $OUT/classes $OUT/gen/com/bes/app/R.java
+$KT/bin/kotlinc app/src/main/java/com/bes/app/*.kt -classpath $JAR:$OUT/classes -no-jdk -jvm-target 1.8 -Xlambdas=class -Xsam-conversions=class -Xstring-concat=inline -d $OUT/classes
 unzip -qo $KT/lib/kotlin-stdlib.jar 'kotlin/*' -d $OUT/classes
 rm -rf $OUT/classes/META-INF
 dalvik-exchange --dex --min-sdk-version=26 --output=$OUT/classes.dex $OUT/classes

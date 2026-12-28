@@ -17,7 +17,7 @@ const GUNLUK=[['Allah’ı tanı','İhlâs suresini oku ve anlamını düşün.'
 const TEST=[['Abdestin kaç farzı vardır?',['4','3','6']],['Guslün kaç farzı vardır?',['3','4','2']],['İslam’ın şartı kaçtır?',['5','6','4']],['İmanın şartı kaçtır?',['6','5','12']],['Namazın farzı kaçtır?',['12','8','5']],['Teyemmümün kaç farzı vardır?',['2','3','4']],['Sabah namazının farzı kaç rekâttır?',['2','4','3']],['Akşam namazının farzı kaç rekâttır?',['3','2','4']],['Öğle namazının farzı kaç rekâttır?',['4','2','3']],['Hangisi abdesti bozar?',['Yaslanarak uyumak','Tebessüm etmek','Balgam tükürmek']],['Hangisi abdesti bozmaz?',['Ağız dolusundan az kusmak','Bayılmak','Yel çıkması']],['Namazda hangi yöne dönülür?',['Kıbleye','Güneşe','Kuzeye']],['Hangisi abdestin farzıdır?',['Yüzü yıkamak','Ağza su vermek','Kulakları meshetmek']],['Hangisi namazın içindeki farzlardandır?',['Rükû','Abdest','Niyet']]];
 let test=null;
 const karistir=a=>[...a].sort(()=>Math.random()-.5);
-const yeniTest=(konu='Karışık')=>test={konu,s:karistir(konu==='Karışık'?TEST:KONU[konu]).slice(0,7).map(([q,o])=>({q,d:o[0],o:karistir(o)})),i:0,puan:0,secim:null};
+const yeniTest=(konu='Karışık')=>test={konu,s:testListesi(konu).map(([q,o])=>({q,d:o[0],o:karistir(o)})),i:0,puan:0,secim:null};
 
 const ZIKIR=['Sübhânallah','Elhamdülillah','Allâhu ekber','Lâ ilâhe illallah','Estağfirullah'];
 const sade=s=>String(s).toLocaleLowerCase('tr').replace(/[âîû]/g,c=>({'â':'a','î':'i','û':'u'}[c])).replace(/[’']/g,'');
@@ -44,14 +44,6 @@ kaza(){const k=jOku('kaza',{});const tum=[...VAKITLER,'Vitir'];
 gunler(){const b=gunStr();return baslik('yildiz','Dini Günler')+(GUNLER.filter(g=>g[0]>=b).map(([t,a])=>`<div class="kutu"><b>${a}</b><br>${trTarih(t)}</div>`).join('')||'<p>Liste güncellenmeli.</p>')+'<small>Tarihler hilale göre kayabilir; resmî Diyanet takvimini esas al.</small>'}
 });
 
-function genelAra(v){const d=document.getElementById('bulunan'),s=sade(v.trim());if(s.length<2){d.innerHTML='<p>En az 2 harf yaz.</p>';return}
- const var_=(...a)=>sade(a.join(' ')).includes(s),r=[];
- ICERIK.sorular.forEach(q=>var_(q[1],q[2],q[3],q[4])&&r.push(['Soru',acilir(q[1],cevapHtml(q))]));
- sunucu('soru').forEach(q=>var_(q.baslik,q.metin)&&r.push(['Soru',acilir(q.baslik,`<p>${kac(q.metin)}</p>`)]));
- SORULAR.surahs.forEach(([a,ar,m])=>var_(a,m)&&r.push(['Sure',acilir(a,`<div class="ar">${ar}</div><p>${kac(m)}</p>`)]));
- ICERIK.ahlak.forEach((x,i)=>var_(x[0],x[1],x[2],x[3])&&r.push(['Ahlak',`<a class="kutu" href="#ahlak-${i+1}">${kac(x[0])}</a>`]));
- d.innerHTML=`<p>${r.length} sonuç</p>`+(r.map(([t,h])=>`<small>${t}</small>${h}`).join('')||'<p>Bulunamadı. Daha kısa bir kelime dene veya Soru Sor’a yaz.</p>')}
-
 // Kaza gün sayısı: toplam gün, eksi özel hâl günleri, eksi kılınanlar
 function kazaGun(h,kadin){const t=(Date.parse(h.son)-Date.parse(h.bas))/864e5;if(!(t>0))return null;
  const sinir=(v,a,b)=>Math.min(b,Math.max(a,+v||0));let g=t;if(kadin){g-=t*sinir(h.adet,0,10)/30.44;g-=sinir(h.lohusa,0,t)}
@@ -65,7 +57,7 @@ app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return
  if(x.aktar){jYaz('kaza',Object.fromEntries([...VAKITLER,'Vitir'].map(v=>[v,+x.aktar])));location.hash='kaza'}
  if(x.vakit||'ozel'in x){const t=jOku('takip',{}),g=t[gunStr()]||={};if(x.vakit)g[x.vakit]=!g[x.vakit];else g.ozel=!g.ozel;jYaz('takip',t);tazele()}
  if(x.yol){let y=jOku('yol',[]);const i=+x.yol;y=y.includes(i)?y.filter(v=>v!==i):[...y,i];jYaz('yol',y);tazele()}
- if(x.sik&&test.secim===null){test.secim=+x.sik;const s=test.s[test.i];if(s.o[test.secim]===s.d)test.puan++;tazele()}
+ if(x.sik&&test.secim===null){test.secim=+x.sik;const s=test.s[test.i];if(s.o[test.secim]===s.d)test.puan++;testKaydet(s,s.o[test.secim]===s.d);tazele()}
  if('ileri'in x){test.i++;test.secim=null;if(test.i===test.s.length)testBitti(test);tazele()}
  if('testyeni'in x){yeniTest(test.konu);tazele()}
  if('say'in x||'sifirla'in x){const z=jOku('zikir',{ad:0,say:0,hedef:33});z.say='say'in x?z.say+1:0;jYaz('zikir',z);if(z.say===z.hedef)navigator.vibrate?.(300);tazele()}

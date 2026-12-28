@@ -8,7 +8,7 @@ js/icons.js     el çizimi simgeler
 js/vakit.js     namaz vakti hesabı
 data/           rehber, sorular, ahlak ayetleri, Kur'an
 
-Not: Elmalılı meal metninin kullanım hakkı doğrulanmadı.
+Not: Uygulamada Türkçe meal yok; ayetlerin anlamı için Diyanet sitesine bağlantı veriliyor. Arapça metin: Tanzil (tanzil.net).
 
 TELEFONDA KULLANMA (site internete konunca)
 Android/Chrome: adresi aç > üç nokta > Ana ekrana ekle.

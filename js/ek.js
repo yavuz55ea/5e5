@@ -120,7 +120,7 @@ ozel(){return baslik('namaz','Özel Namazlar')+bolumler(OZEL)+`<div class="kutu"
 yanildim(){return baslik('neden','Namazda Yanıldım')+'<p>Ne oldu? Seç.</p>'+YANIL.map(([d,t,a])=>acilir(d,`<p><b class="${SONUC[t][0]}">${SONUC[t][1]}</b></p><p>${a}</p>${t==='sehiv'||t==='sor'?'<p><u>Sehiv secdesi nasıl yapılır?</u></p>'+liste(SEHIV):''}`)).join('')+KONTROL},
 sozluk(){return baslik('kuran','Dinî Sözlük')+'<input id="zara" type="search" placeholder="Kelime ara: vacip, mekruh" aria-label="Sözlükte ara"><div id="zsonuc"></div>'},
 tamnamaz(){return baslik('namaz','Baştan Sona Namaz')+`<div class="kutu">${ayet(EKAYET.namaz)}</div><h2>1. Başlamadan önce: 6 şart</h2>`+bolumler(SARTLAR)+'<h2>2. Namazın içindeki 6 farz</h2>'+bolumler(ICFARZ)+'<h2>3. Hangi vakit kaç rekât?</h2>'+REKAT.map(([a,b])=>`<div class="kutu"><b>${a}:</b> ${b}</div>`).join('')+'<h2>4. Kılınışı</h2>'+bolumler(KILINIS)+'<a class="kutu satir" href="#namaz">Resimli anlatım ve okunacak dualar</a><h2>5. Kunut duaları (vitir)</h2>'+KUNUT.map((k,i)=>acilir('Kunut '+(i+1),`<p>${k}</p>`)).join('')+'<h2>6. Vacipler ve bozanlar</h2>'+acilir('Namazın vacipleri',liste(VACIP))+acilir('Namazı bozanlar',liste(BOZAN))+'<a class="kutu satir" href="#yanildim">Namazda yanıldım, ne yapayım?</a>'+KONTROL},
-yedek(){return baslik('ayar','Yedekle')+'<div class="kutu"><b>1. Bu cihazdaki bilgileri kaydet</b><p>Favoriler, takipler, sayaçlar ve soru kodların bir dosyaya yazılır. Dosyayı kimseyle paylaşma.</p><button data-yedekal>Yedek dosyasını indir</button></div><div class="kutu"><b>2. Yeni cihazda geri yükle</b><p>Bu cihazdaki bilgilerin yerine yazılır.</p><input type="file" id="yedekdosya" accept=".json,application/json" aria-label="Yedek dosyası seç"><p id="ydurum" aria-live="polite"></p></div>'}
+yedek(){return baslik('ayar','Yedekle')+'<div class="kutu"><b>1. Bu cihazdaki bilgileri kaydet</b><p>Favoriler, takipler, sayaçlar ve soru kodların ve Meydan kimliğin bir dosyaya yazılır. Dosyayı kimseyle paylaşma.</p><button data-yedekal>Yedek dosyasını indir</button></div><div class="kutu"><b>2. Yeni cihazda geri yükle</b><p>Bu cihazdaki bilgilerin yerine yazılır.</p><input type="file" id="yedekdosya" accept=".json,application/json" aria-label="Yedek dosyası seç"><p id="ydurum" aria-live="polite"></p></div>'}
 });
 
 // ---------- Kaldığın yerden devam ----------
@@ -142,13 +142,14 @@ function devamEt(deneme=0){if(!devamBekle)return;const d=devamBekle;
  if(d.adim){adim=+d.adim||0;resimli()}scrollTo(0,+d.y||0)}
 
 // ---------- Yedek ----------
-const YEDEK=['cins','sehir','ad','tanisma','fav','buyuk','tema','kodlar','gorulen','sure','takip','yol','zikir','kaza','hesap','oruc','teravih','devam','ezber','okunan','gorev','hedef','kazakildi','mesajg','kardes','takma','kural','meydang','testsay','hatim','arboy','hatirlat','cevapg','serihedef','plan','onay'];
+const YEDEK=['cins','sehir','ad','tanisma','fav','buyuk','tema','kodlar','gorulen','sure','takip','yol','zikir','kaza','hesap','oruc','teravih','devam','ezber','okunan','gorev','hedef','kazakildi','mesajg','kardes','takma','kural','meydang','testsay','hatim','arboy','hatirlat','cevapg','serihedef','plan','onay','kid','lakap','izinkullan','bildirim','memnun','cihaz','dakika','gorus','kuranbilgi','ayetyer','sabit','hatimsay','sayimgun','sayimhafta','amac','cumaon','okumahedef','okunangun','sesokuyucu','sestekrar','sesdevam','surumgor','yanlis'];
 function yedekMetni(){const v={};YEDEK.forEach(k=>{const x=oku(k,null);if(x!==null)v[k]=x});return JSON.stringify({uygulama:'5e5',tarih:gunStr(),veri:v})}
 function yedekYukle(metin){const o=JSON.parse(metin);if(o?.uygulama!=='5e5'||!o.veri)throw new Error('Bu bir 5e5 yedek dosyası değil.');
  const l=Object.entries(o.veri).filter(([k,v])=>YEDEK.includes(k)&&typeof v==='string');
  // sayaçlar sayfaya doğrudan yazıldığı için işaretleme içeren dosya kabul edilmez
  if(!l.length||l.some(([k,v])=>k!=='ad'&&v.includes('<')))throw new Error('Dosya bozuk görünüyor.');
- YEDEK.forEach(k=>{try{localStorage.removeItem(k)}catch{}});l.forEach(([k,v])=>yaz(k,v))}
+ // eski yedeklerde kimlik yoksa bu cihazdaki korunur
+ YEDEK.filter(k=>!['cihaz','kid','lakap'].includes(k)||o.veri[k]!==undefined).forEach(k=>{try{localStorage.removeItem(k)}catch{}});l.forEach(([k,v])=>yaz(k,v))}
 function indir(blob,ad){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
 
 // ---------- Resim olarak paylaşma ----------

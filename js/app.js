@@ -6,7 +6,7 @@ let fav=[];try{fav=JSON.parse(oku('fav','[]'))}catch{}
 const yildiz=id=>`<button class="yildiz" data-fav="${kac(id)}" aria-pressed="${fav.includes(id)}">★ ${fav.includes(id)?'Favoride':'Favoriye ekle'}</button>`;
 const acilir=(b,ic,f)=>`<details><summary>${kac(b)}</summary>${ic}${f?yildiz(f):''}</details>`;
 const liste=a=>'<ol>'+a.map(x=>`<li>${kac(x)}</li>`).join('')+'</ol>';
-const ayet=([e,m])=>`<p>${kac(m)}</p><small>${kac(e)}, Elmalılı meali</small>`;
+const ayet=([e])=>ayetKutu(e);
 const baslik=(ik,ad)=>`<a href="#ana" class="satir">${simge('geri')} Ana sayfa</a><h1>${simge(ik)} ${ad}</h1>`;
 const cinsSec=()=>`<div class="satir">${[['1','Kadın'],['2','Erkek']].map(([v,n])=>`<button data-cins="${v}" aria-pressed="${cins===v}">${n}</button>`).join('')}</div>`;
 const rehber=f=>REHBER.guide[cins].filter(([t])=>f(t)).map(([t,s])=>acilir(t,liste(s))).join('');
@@ -31,9 +31,9 @@ let seciliKat='Tümü';
 const cevapHtml=([k,s,kisa,aciklama,ornek,a])=>`${kisa?`<p><b>${kac(kisa)}</b></p>`:''}${aciklama?`<p>${kac(aciklama)}</p>`:''}${ornek?`<p><u>Örnek:</u> ${kac(ornek)}</p>`:''}${a?ayet(a):''}`;
 async function uzakAl(){if(!acik())return;try{const l=await istek('/rest/v1/icerik?select=*&yayinda=eq.true&limit=1000',{yontem:'GET'});const t=JSON.stringify(l);if(t!==JSON.stringify(uzak)){uzak=l;yaz('uzak',t);const h=location.hash.slice(1).split('-')[0];if(['','ana','neden','bolum','mesaj','oneri'].includes(h))ciz()}}catch(e){console.warn(e.message)}}
 const SAYFA={
-sor(){const hazir=SUNUCU.url&&SUNUCU.key;return baslik('sor','Soru Sor')+(hazir?`<div class="kutu"><label for="soru">Sorun (ad, telefon gibi kişisel bilgi yazma)</label><textarea id="soru" maxlength="500" rows="4"></textarea><button id="gonder">Gönder</button><p id="sdurum" aria-live="polite"></p></div><h2>Sorularım</h2><div id="benim">Yükleniyor…</div><h2>Herkese açık cevaplar</h2><div id="acik"></div>`:'<div class="kutu">Soru gönderme henüz açık değil: js/ayar.js dosyasına sunucu bilgileri yazılmalı. Adımlar sunucu/KURULUM.txt içinde.</div>')},
+sor(){const hazir=SUNUCU.url&&SUNUCU.key;return baslik('sor','Soru Sor')+(hazir?`<div class="kutu"><label for="soru">Sorun (ad, telefon gibi kişisel bilgi yazma)</label><textarea id="soru" maxlength="500" rows="4"></textarea><button id="gonder">Gönder</button><p id="sdurum" aria-live="polite"></p></div><h2 hidden>Sorularım</h2><div id="benim"></div><h2 hidden>Herkese açık cevaplar</h2><div id="acik"></div>`:'<div class="kutu">Soru gönderme henüz açık değil: js/ayar.js dosyasına sunucu bilgileri yazılmalı. Adımlar sunucu/KURULUM.txt içinde.</div>')},
 favori(){const g=fav.map(id=>{const [tur,a,b]=id.split(':'),ad=id.slice(tur.length+1);
- if(tur==='sure'){const s=SORULAR.surahs.find(x=>x[0]===ad);return s?acilir(s[0],`<div class="ar">${s[1]}</div><p>${kac(s[2])}</p>`,id):''}
+ if(tur==='sure'){const s=SORULAR.surahs.find(x=>x[0]===ad);return s?acilir(s[0],`<div class="ar">${s[1]}</div>`,id):''}
  if(tur==='soru'){const q=ICERIK.sorular.find(x=>x[1]===ad);return q?acilir(q[1],cevapHtml(q),id):''}
  return `<div class="kutu"><a href="#kuran-${+a}">Kur’an ${+a}. sure, ${+b}. ayet</a><br>${yildiz(id)}</div>`}).join('');
  return baslik('yildiz','Favoriler')+(g||'<p>Henüz favorin yok. Bir soru, sure veya ayette yıldıza bas.</p>')},
@@ -56,8 +56,8 @@ namaz(){return baslik('namaz','Namaz')+'<h2>Resimli anlatım</h2><div class="kut
 kuran(n){const git=()=>'';if(!window.KURAN){const s=document.createElement('script');s.src='data/kuran.js';s.onload=ciz;s.onerror=()=>{app.innerHTML=baslik('kuran','Kur’an')+'<p>Kur’an dosyası açılamadı. data klasörünün index.html ile yan yana olduğunu kontrol et.</p>'};document.head.append(s);return baslik('kuran','Kur’an')+'<p>Yükleniyor…</p>'}
  const s=KURAN[n-1];
  if(!s){const son=oku('sure');return baslik('kuran','Kur’an')+(son&&KURAN[son-1]?`<a class="kutu" href="#kuran-${son}">Kaldığın yer: ${KURAN[son-1][0]}</a>`:'')+`<input id="sara" type="search" placeholder="Sure ara" aria-label="Sure ara">`+KURAN.map((x,i)=>`<a class="kutu suread" href="#kuran-${i+1}">${i+1}. ${x[0]} (${x[1].length} ayet)</a>`).join('')}
- yaz('sure',n);return baslik('kuran',s[0])+'<a href="#kuran">Sure listesi</a>'+s[1].map((v,i)=>`<div class="kutu"><div class="ar">${v[0]}</div>${i+1}. <span data-metin>${kac(v[1])}</span><br><small data-kaynak hidden>${s[0]} ${i+1}. ayet, Elmalılı meali</small>${yildiz('ayet:'+n+':'+(i+1))} ${paylasDugme('Ayet')}</div>`).join('')},
-sure(){return baslik('sure','Namaz Sureleri')+SORULAR.surahs.map(([a,ar,m])=>acilir(a,`<div class="ar">${ar}</div><p>${kac(m)}</p>`,'sure:'+a)).join('')},
+ yaz('sure',n);return baslik('kuran',s[0])+'<a href="#kuran">Sure listesi</a> · '+diyanetBag(n,1,'Bu surenin anlamını Diyanet’te oku →')+s[1].map((v,i)=>`<div class="kutu"><div class="ar" data-metin>${v[0]}</div><small data-kaynak>${s[0]} ${i+1}. ayet</small> ${diyanetBag(n,i+1,'Anlamı →')}${yildiz('ayet:'+n+':'+(i+1))} ${paylasDugme('Ayet')}</div>`).join('')+'<small>Arapça metin: Tanzil metni (tanzil.net). Türkçe meal bu uygulamada yer almıyor.</small>'},
+sure(){return baslik('sure','Namaz Sureleri')+SORULAR.surahs.map(([a,ar])=>{const r=refCoz(a.replace(/ Suresi$/,'')+' 1');return acilir(a,`<div class="ar">${ar}</div>${r?diyanetBag(r.s,1):''}`,'sure:'+a)}).join('')},
 neden(){const l=ICERIK.sorular.concat(sunucu('soru').map(x=>[x.kategori||'Diğer',x.baslik,'',x.metin,'',null])),kat=['Tümü',...new Set(l.map(x=>x[0]))];
  return baslik('neden','Neden?')+`<input id="qara" type="search" placeholder="${l.length} soru içinde ara" aria-label="Soru ara"><div class="satir">${kat.map(k=>`<button data-kat="${kac(k)}" aria-pressed="${k===seciliKat}">${kac(k)}</button>`).join('')}</div>`+l.map(x=>`<div class="soru" data-k="${kac(x[0])}">${acilir(x[1],cevapHtml(x),'soru:'+x[1])}</div>`).join('')+'<small>Açıklamalar yeni öğrenenler için sade dille yazıldı.</small>'},
 farz(){return baslik('farz','32 Farz')+FARZ.map(([b,l])=>acilir(b,liste(l))).join('')+'<small>6 + 5 + 4 + 3 + 2 + 12 = 32.</small>'},
@@ -65,7 +65,7 @@ ahlak(n){const x=ICERIK.ahlak[n-1];
  if(!x)return baslik('ahlak','Güzel Ahlak')+'<p>Bir konu seç.</p><div class="izgara">'+ICERIK.ahlak.map((y,i)=>`<a class="kutu" style="--r:${RENK[i%6]}" href="#ahlak-${i+1}">${kac(y[0])}</a>`).join('')+'</div>';
  return baslik('ahlak',x[0])+`<a href="#ahlak">Tüm konular</a><h2>Nedir?</h2><div class="kutu">${kac(x[1])}</div><h2>Nasıl yaparım?</h2><div class="kutu">${kac(x[2])}</div><h2>Örnek</h2><div class="kutu">${kac(x[3])}</div><h2>Ayet</h2><div class="kutu">${ayet(x[4])}</div>`+(ICERIK.ahlak[n]?`<a class="kutu" href="#ahlak-${n+1}">Sıradaki: ${kac(ICERIK.ahlak[n][0])}</a>`:'')},
 bolum(n){const b=sunucu('bolum').find(x=>x.id===n);return b?baslik('farz',kac(b.baslik))+`<div class="kutu" style="white-space:pre-line">${kac(b.metin||'')}</div>`:baslik('farz','Bölüm')+'<p>Bu bölüm bulunamadı.</p>'},
-ayar(){return baslik('ayar','Ayarlar')+`<h2>Adın</h2><input id="ad" maxlength="30" value="${kac(oku('ad',''))}" aria-label="Adın"><button data-tanitim>Tanıtımı tekrar göster</button>`+'<h2>Anlatım kime göre olsun?</h2>'+cinsSec()+`<a class="kutu satir" href="#yedek">Bilgilerimi yedekle / geri yükle</a><h2>Görünüm</h2><div class="satir"><button data-buyuk aria-pressed="${oku('buyuk')==='1'}">Büyük yazı</button><button data-koyu aria-pressed="${koyuMu()}">Koyu tema</button></div>`},
+ayar(){return baslik('ayar','Ayarlar')+`<h2>Adın</h2><input id="ad" maxlength="30" value="${kac(oku('ad',''))}" aria-label="Adın"><button data-tanitim>Tanıtımı tekrar göster</button>`+'<h2>Anlatım kime göre olsun?</h2>'+cinsSec()+`<a class="kutu satir" href="#yedek">Bilgilerimi yedekle / geri yükle</a><h2>Görünüm</h2><div class="satir"><button data-buyuk aria-pressed="${oku('buyuk')==='1'}">Büyük yazı</button></div><h2>Renk</h2><div class="satir">${TEMALAR.map(([k,a])=>`<button data-tema="${k}" aria-pressed="${temaAdi()===k}">${a}</button>`).join('')}</div>`},
 geribildirim(){return baslik('sor','Geri Bildirim')+(acik()?'<div class="kutu"><label for="gb">Neyi beğendin, ne eksik, nerede hata var?</label><textarea id="gb" maxlength="1000" rows="5"></textarea><button id="gbgonder">Gönder</button><p id="gbdurum" aria-live="polite"></p></div>':'<div class="kutu">Geri bildirim gönderme, sunucu kurulunca açılacak.</div>')},
 favoriSon(){return ''}
 };
@@ -86,8 +86,9 @@ function oyun(){const d=document.getElementById('oyun');if(!d)return;
  d.onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='bastan')return oyun();const m=d.querySelector('#durum');
   if(b.textContent===dogru[i]){b.disabled=true;b.textContent=++i+'. '+b.textContent;m.textContent=i===dogru.length?'Maşallah, sırayı tamamladın!':'Doğru, sıradaki?'}else m.textContent='Bu değil, bir daha dene.'}}
 
-const koyuMu=()=>{const t=oku('tema');return t?t==='koyu':matchMedia('(prefers-color-scheme:dark)').matches};
-function gorunum(){const t=oku('tema');if(t)document.documentElement.dataset.theme=t==='koyu'?'dark':'light';app.style.zoom=oku('buyuk')==='1'?'1.25':'1'}
+const TEMALAR=[['koyu','Gece'],['acik','Zümrüt'],['sicak','Gün batımı']];
+const temaAdi=()=>TEMALAR.some(([k])=>k===oku('tema'))?oku('tema'):'koyu';
+function gorunum(){const t=temaAdi();document.documentElement.dataset.theme={koyu:'dark',acik:'light',sicak:'sicak'}[t];document.querySelector('meta[name=theme-color]')?.setAttribute('content',{koyu:'#0e1526',acik:'#0f766e',sicak:'#b4532f'}[t]);app.style.zoom=oku('buyuk')==='1'?'1.25':'1'}
 
 let adim=0;
 function resimli(){const d=document.getElementById('resimli');if(!d)return;const n=d.dataset.tur==='namaz';
@@ -100,8 +101,8 @@ async function sorular(){if(!SUNUCU.url||!SUNUCU.key)return;const benim=document
  try{const l=kodlar().length?await istek('/rest/v1/rpc/cevaplarim',{govde:{p_kodlar:kodlar()}}):[];
   const cevapli=l.filter(x=>x.cevap).length;
   if(yeni)yeni.textContent=cevapli>+oku('gorulen',0)?'• Cevabın geldi!':'';
-  if(benim){yaz('gorulen',cevapli);benim.innerHTML=l.map(soruKutu).join('')||'<p>Henüz soru göndermedin.</p>';
-   const a=await istek('/rest/v1/rpc/acik_sorular',{govde:{}});const d=document.getElementById('acik');if(d)d.innerHTML=a.map(soruKutu).join('')||'<p>Henüz yok.</p>'}
+  if(benim){yaz('gorulen',cevapli);benim.innerHTML=l.map(soruKutu).join('');benim.previousElementSibling.hidden=!l.length;
+   const a=await istek('/rest/v1/rpc/acik_sorular',{govde:{}});const d=document.getElementById('acik');if(d){d.innerHTML=a.map(soruKutu).join('');d.previousElementSibling.hidden=!a.length}}
  }catch(e){if(benim)benim.textContent='Sunucuya ulaşılamadı: '+e.message}}
 async function geriGonder(b){const t=document.getElementById('gb'),d=document.getElementById('gbdurum');if(t.value.trim().length<3){d.textContent='Birkaç kelime yaz.';return}b.disabled=true;
  try{await istek('/rest/v1/rpc/geri_bildirim_gonder',{govde:{p_mesaj:t.value.trim()}});t.value='';d.textContent='Teşekkürler, ulaştı.'}catch(e){d.textContent='Gönderilemedi: '+e.message}b.disabled=false}
@@ -115,7 +116,7 @@ app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return
  if(h.dataset.adim){adim+=+h.dataset.adim;resimli()}
  if(h.dataset.fav){const id=h.dataset.fav;fav=fav.includes(id)?fav.filter(x=>x!==id):[id,...fav];yaz('fav',JSON.stringify(fav));const v=fav.includes(id);h.setAttribute('aria-pressed',v);h.textContent='★ '+(v?'Favoride':'Favoriye ekle')}
  if(h.hasAttribute('data-buyuk')){yaz('buyuk',oku('buyuk')==='1'?'0':'1');gorunum();ciz()}
- if(h.hasAttribute('data-koyu')){yaz('tema',koyuMu()?'acik':'koyu');gorunum();ciz()}
+ if(h.dataset.tema){yaz('tema',h.dataset.tema);gorunum();ciz()}
  if(h.id==='gonder')gonder();
  if(h.id==='gbgonder')geriGonder(h);
  if(h.dataset.kat){seciliKat=h.dataset.kat;app.querySelectorAll('[data-kat]').forEach(x=>x.setAttribute('aria-pressed',x===h));suz()}

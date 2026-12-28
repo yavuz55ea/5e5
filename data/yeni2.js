@@ -1,0 +1,87 @@
+// Sure özetleri, siyer çizelgesi, helal-haram soruları, İslam’a giriş yazıları
+window.OZET=[
+'Kur’an’ın açılışı: hamd, yalnız Allah’a kulluk ve doğru yol duası.','İman, ibadet, aile ve toplum hükümleri; İsrailoğulları’ndan dersler. Âyetü’l-Kürsî buradadır.','Allah’ın birliği, Hz. Îsâ ve ailesi, Uhud’dan dersler, sabır.','Kadın, yetim ve miras hakları; adalet.','Sözleşmelere uymak, helal ve haram, adaletli şahitlik.','Allah’ın birliğinin delilleri ve puta tapmanın reddi.','Hz. Âdem’den itibaren peygamberlerin kıssaları; hak ile bâtıl.','Bedir savaşı, ganimet, Allah’a güven ve birlik.','Antlaşmalar, Tebük seferi, münafıklar ve tövbe.','Hz. Yûnus’un kavmi; Allah’ın rahmeti ve vahyin doğruluğu.',
+'Peygamberlerin mücadelesi; “Emrolunduğun gibi dosdoğru ol.”','Hz. Yûsuf’un kıssası: sabır, iffet ve affetmek.','Gök gürültüsü ve kâinattaki deliller; kalpler Allah’ı anmakla huzur bulur.','Hz. İbrâhim’in duaları; şükür ve küfrün sonucu.','Kur’an’ın korunacağı; Hicr halkının sonu.','Allah’ın nimetleri, bal arısı, adalet ve iyiliği emretme.','İsrâ yolculuğu, anne babaya iyilik ve ahlak ilkeleri.','Mağara arkadaşları, Hz. Mûsâ ile Hızır, Zülkarneyn.','Hz. Meryem, Hz. Îsâ ve peygamberlerden örnekler.','Hz. Mûsâ’nın görevi; namazla huzur bulmak.',
+'Peygamberlerin ortak daveti ve duaları.','Hac ibadeti, kıyamet sahneleri ve Allah yolunda gayret.','Kurtuluşa eren müminlerin özellikleri.','İffet, iftiradan sakınma, evlere izinle girme ve ev edebi.','Hakkı bâtıldan ayıran Kur’an; Rahmân’ın güzel kulları.','Peygamber kıssaları ve şairlere dair uyarı.','Hz. Süleyman, karınca, Hüdhüd ve Sebe melikesi.','Hz. Mûsâ’nın hayatı ve Karun’un sonu.','İmtihan; namaz kötülükten alıkoyar.','Yaratılıştaki deliller, aile sevgisi ve diriliş.',
+'Hz. Lokmân’ın oğluna öğütleri.','Yaratılış ve ahiret; gece ibadeti.','Hendek savaşı, Peygamber ailesi ve salavat.','Sebe halkı; nimete şükür ve nankörlük.','Allah’ın yaratma kudreti, melekler ve insanın muhtaçlığı.','Vahiy, diriliş ve ibret; sık okunan bir suredir.','Peygamber kıssaları ve Hz. İbrâhim’in teslimiyeti.','Hz. Dâvûd ve Hz. Süleyman; Hz. Eyyûb’un sabrı.','İhlasla kulluk; Allah’ın rahmetinden ümit kesilmez.','Firavun ailesinden bir müminin daveti; dua emri.',
+'Kur’an’ın açıklığı; kötülüğü en güzel şekilde savmak.','İstişare, Allah’ın rızkı taksimi ve affetmek.','Dünya süsüne aldanmamak; Hz. İbrâhim ve Hz. Mûsâ.','Duman uyarısı ve ahiret.','Diz çöken ümmetler; hevayı ilah edinmemek.','Anne baba hakkı; Âd kavmi ve cinlerin Kur’an dinlemesi.','Allah yolunda mücadele ve amellerin değeri.','Hudeybiye antlaşması ve müjdelenen fetih.','Edep surecisi: haberi araştır, alay etme, zan ve gıybetten sakın.','Diriliş; Allah insana şah damarından yakındır.',
+'Rızık Allah’tandır; insan kulluk için yaratılmıştır.','Ahiret gerçeği ve inkârcılara cevaplar.','Vahyin kaynağı; insana ancak çalıştığı vardır.','Ayın yarılması; Kur’an öğüt için kolaylaştırılmıştır.','Rahman’ın nimetleri: “Hangi nimeti yalanlarsınız?”','Kıyamette insanların üç grubu.','Demir, infak ve dünya hayatının geçiciliği.','Allah her fısıltıyı bilir; meclis edebi.','Benî Nadîr olayı ve Allah’ın güzel isimleri.','İman bağı ve barışçı gayrimüslimlere iyilik.',
+'Yapmadığını söylememek; saf halinde birlik.','Cuma namazı ve bilgiyle amel etmek.','Münafıkların özellikleri.','Kazanç ve kayıp günü; mal ve evlatla imtihan.','Boşanma hükümleri; Allah’tan korkana çıkış yolu.','Aile içi sorumluluk ve samimi tövbe.','Mülk Allah’ındır; yaratılışa bak.','Peygamber’in üstün ahlakı ve bahçe sahipleri.','Kıyamet ve amel defteri.','Yükselme yolları; sabır ve namaza devam.',
+'Hz. Nûh’un uzun daveti ve duası.','Cinlerin Kur’an’ı dinleyip iman etmesi.','Gece ibadeti ve Kur’an’ı ağır ağır okumak.','Kalk ve uyar; temizlik emri.','Diriliş ve insanın kendine şahitliği.','İnsanın yaratılışı; yoksulu ve yetimi doyurmak.','Kıyametin kesinliği üzerine yeminler.','Büyük haber: diriliş ve hesap.','Ölüm melekleri, Hz. Mûsâ ve kıyamet.','Gözleri görmeyen sahâbî vesilesiyle herkese değer vermek.',
+'Kıyamet sahneleri.','Göğün yarılması ve insanı koruyan melekler.','Ölçü ve tartıda hile yapanlara uyarı.','Göğün yarılması; herkes Rabbine kavuşacaktır.','Ashâb-ı Uhdûd ve imanda sebat.','Gece parlayan yıldız; insanın yaratılışı.','Yüce Rabbi tesbih; ahiret daha hayırlıdır.','Her şeyi kuşatan kıyamet ve yaratılıştan ibretler.','Geçmiş kavimler ve huzura eren nefis.','Zor yokuş: köle azat etmek, doyurmak, merhamet.',
+'Nefsini arındıran kurtuluşa erer.','Cömertlik ve cimriliğin sonuçları.','“Rabbin seni terk etmedi.” Yetime ve isteyene iyi davran.','Her güçlükle beraber bir kolaylık vardır.','İnsanın en güzel biçimde yaratılışı.','İlk inen ayetler: “Oku!”','Kadir gecesi bin aydan hayırlıdır.','Apaçık delil ve samimi kulluk.','Zerre kadar iyilik ve kötülük görülecektir.','İnsanın nankörlüğü ve mal hırsı.',
+'Kıyamet ve amellerin tartılması.','Çoğaltma yarışı insanı oyalar.','İman, salih amel, hakkı ve sabrı tavsiye.','Alay eden ve mal yığanlara uyarı.','Fil ordusunun hüsranı.','Kureyş’e verilen nimet ve kulluk çağrısı.','Yetimi itmek, gösteriş ve yardımı engellemek kınanır.','Kevser nimeti; namaz ve kurban.','İnançta açıklık: “Sizin dininiz size, benim dinim bana.”','Allah’ın yardımı gelince tesbih ve istiğfar.',
+'Ebû Leheb ve eşinin sonu.','Allah birdir, hiçbir şeye muhtaç değildir, dengi yoktur.','Yaratılmışların şerrinden Allah’a sığınmak.','İnsanın içine vesvese verenden Allah’a sığınmak.'];
+window.OZET[48]='Edep suresi: haberi araştır, alay etme, zan ve gıybetten sakın.';
+
+window.SIYER=[
+['571','Doğum','Mekke’de doğdu. Babası Abdullah doğumundan önce vefat etmişti.'],
+['577','Annesinin vefatı','Âmine vefat etti; önce dedesi Abdülmuttalib, sonra amcası Ebû Tâlib baktı.'],
+['595','Evlilik','Güvenilirliğiyle (el-Emîn) tanındı; Hz. Hatice ile evlendi.'],
+['605','Kâbe hakemliği','Hacerülesved’i yerine koyma anlaşmazlığını herkesin razı olacağı biçimde çözdü.'],
+['610','İlk vahiy','Hira mağarasında “Oku” emri geldi.'],
+['613','Açık davet','İnsanları açıkça İslam’a çağırmaya başladı.'],
+['615','Habeşistan hicreti','Baskı gören bazı Müslümanlar Habeşistan’a gitti.'],
+['616','Boykot','Müslümanlar ve Hâşimoğulları yaklaşık üç yıl tecrit edildi.'],
+['619','Hüzün yılı','Hz. Hatice ve Ebû Tâlib vefat etti.'],
+['621','İsrâ ve Mi‘rac','Beş vakit namaz farz kılındı.'],
+['622','Hicret','Medine’ye hicret etti. Hicrî takvim bu yılla başlar.'],
+['622','Medine sözleşmesi','Müslümanlarla diğer toplulukların birlikte yaşama esasları belirlendi.'],
+['624','Kıble ve oruç','Kıble Kâbe oldu; ramazan orucu farz kılındı.'],
+['624','Bedir','Sayıca az Müslümanlar zafer kazandı.'],
+['625','Uhud','Emre uyulmaması ağır kayba yol açtı.'],
+['627','Hendek','Medine hendek kazılarak savunuldu.'],
+['628','Hudeybiye','Barış antlaşması İslam’ın yayılmasını hızlandırdı.'],
+['629','Hayber ve umre','Hayber fethedildi; ertelenen umre yapıldı.'],
+['630','Mekke’nin fethi','Genel af ilan etti; Kâbe putlardan temizlendi.'],
+['630','Huneyn ve Tebük','Huneyn zaferi ve Tebük seferi.'],
+['632','Veda Hutbesi','Can ve mal dokunulmazlığı, kadın hakları, kardeşlik vurgulandı.'],
+['632','Vefat','Medine’de vefat etti; kabri Mescid-i Nebevî’dedir.']];
+
+window.HELAL=[
+['Domuz eti yenir mi?','Haramdır (Bakara 173). Katkı olarak domuzdan elde edilen maddeden de kaçınılır.'],
+['Alkol az içilse de haram mı?','Evet. Sarhoş edici içkinin azı da çoğu da haramdır.'],
+['Uyuşturucu kullanmak?','Haramdır; akla ve sağlığa zarar verir. Bağımlılık için sağlık kuruluşundan yardım almak gerekir.'],
+['Sigara içmek?','Sağlığa kesin zararı sebebiyle Din İşleri Yüksek Kurulu haram hükmünde olduğunu belirtmiştir.'],
+['Kumar, şans oyunu, bahis?','Haramdır (Mâide 90). Piyango ve bahis de buna girer.'],
+['Faiz almak veya vermek?','Haramdır (Bakara 275). Özel durumlar için müftülüğe danış.'],
+['Gayrimüslimin kestiği et yenir mi?','Ehl-i kitabın (Yahudi ve Hristiyan) usulüne uygun kestiği yenebilir; kesim şekli belirsizse sakınmak iyidir.'],
+['Deniz ürünleri helal mi?','Hanefî mezhebinde balık helaldir; midye, kalamar, yengeç gibi balık sayılmayanlar yenmez. Diğer mezheplerde farklı görüş vardır.'],
+['Müzik dinlemek?','Âlimler arasında görüş ayrılığı vardır. Harama çağıran, ahlaka aykırı sözlü veya ibadetten alıkoyan müzikten kaçınılır.'],
+['Dövme yaptırmak?','Kalıcı dövme caiz görülmez. Müslüman olmadan önce yapılmışsa abdeste engel değildir; çıkarmak zorunlu olursa zarar görmemek gözetilir.'],
+['Oje ve abdest?','Suyun tırnağa ulaşmasını engelleyen oje abdest ve gusülden önce çıkarılmalıdır.'],
+['Gıybet neden haram?','Kişinin arkasından hoşlanmayacağı şeyi söylemektir; Hucurât 12 bunu yasaklar.'],
+['Yalan şakayla söylenir mi?','Şaka için de yalan söylemekten kaçınmak gerekir.'],
+['Kopya çekmek?','Aldatma ve hak yemedir; caiz değildir.'],
+['Korsan program ve film?','Başkasının emeğini izinsiz kullanmaktır; caiz görülmez.'],
+['Fal ve burç?','Fal baktırmak ve gaybı bildiğine inanmak haramdır.'],
+['Nazar boncuğu takmak?','Korumayı boncuktan beklemek caiz değildir; korunma Allah’tan istenir.'],
+['Flört etmek?','İslam, nikâh dışı duygusal ve bedensel yakınlıktan sakınmayı ister. Niyet evlilikse aileler bilerek, ölçülü görüşülür.'],
+['Borcu geciktirmek?','Ödeyebildiği hâlde geciktirmek kul hakkıdır.'],
+['Bulduğum parayı ne yapayım?','Sahibini arayıp duyurmalısın; bulunamazsa ihtiyaç sahibine verilir, sahibi çıkarsa ödenir.']];
+
+window.GIRIS={
+islam:['İslam nedir?',[
+['Kısaca','“İslam”, teslim olmak ve barış anlamındaki kökten gelir. Tek olan Allah’a inanıp O’na kulluk etmektir. İslam’ı kabul edene “Müslüman” denir.'],
+['Temel inanç','Allah birdir; eşi, ortağı, benzeri yoktur. Muhammed (s.a.v.) O’nun elçisidir. Kur’an O’na indirilen kitaptır.'],
+['İmanın 6 esası','Allah’a, meleklerine, kitaplarına, peygamberlerine, ahiret gününe ve kadere (hayır ve şerrin Allah’ın bilgisi ve yaratmasıyla olduğuna) inanmak.'],
+['İslam’ın 5 şartı','Kelime-i şehadet, namaz, zekât, ramazan orucu, gücü yetenin hacca gitmesi.'],
+['Ahlak','Doğruluk, adalet, merhamet, anne babaya iyilik, kul hakkından sakınmak dinin ayrılmaz parçasıdır.'],
+['Önceki peygamberler','Müslümanlar Âdem, Nûh, İbrâhim, Mûsâ, Îsâ ve diğer peygamberlere de inanır.'],
+['Zorlama var mı?','Kur’an “Dinde zorlama yoktur” der (Bakara 256). Araştırmak, soru sormak ve düşünmek serbesttir.']]],
+sehadet:['Kelime-i Şehadet',[
+['Okunuşu','Eşhedü en lâ ilâhe illallah ve eşhedü enne Muhammeden abdühû ve resûlüh.'],
+['Anlamı','Allah’tan başka ilah olmadığına şahitlik ederim; Muhammed’in O’nun kulu ve elçisi olduğuna da şahitlik ederim.'],
+['Nasıl Müslüman olunur?','Bu sözü anlamını bilerek, inanarak söylemek yeterlidir. Tören, aracı veya belge şart değildir.'],
+['Sonrasında','Gusül abdesti almak güzel görülür. Namazı adım adım öğrenmeye başla; her şeyi bir günde bilmen beklenmez.'],
+['Geçmişim ne olacak?','İslam’a giren için önceki günahlar bağışlanır; geçmiş namazların kazası gerekmez.'],
+['Resmî kayıt','İsteyen, il veya ilçe müftülüğünden ihtida belgesi alabilir; bu, imanın şartı değildir.']]],
+allah:['Allah var mı? Din ve bilim',[
+['Her şeyin bir başlangıcı varsa','Evrenin bir başlangıcı olduğu düşüncesi “Onu var eden kim?” sorusunu doğurur. Müslümanlar, başlangıcı olmayan bir Yaratıcı’nın varlığını kabul eder.'],
+['Düzen delili','Evrendeki ölçü ve yasalar, birçok insan için bilinçli bir yaratmanın işaretidir (Âl-i İmrân 190).'],
+['Vicdan ve anlam','İyilik, adalet ve anlam arayışı insanı kendisini aşan bir kaynağa yönelten işaretler olarak görülür.'],
+['Bu bir laboratuvar ispatı mı?','Hayır. Allah deney konusu olan bir varlık değildir. Bunlar aklı ve kalbi düşünmeye çağıran delillerdir; insanlar bunları tartışmıştır ve tartışmaktadır.'],
+['Din bilime karşı mı?','Kur’an sık sık bakmayı, düşünmeyi ve akletmeyi ister. Bilim “nasıl” sorusunu, din ise daha çok “niçin” sorusunu ele alır.'],
+['Evrim hakkında ne denir?','Müslüman düşünürler arasında farklı görüşler vardır. Ortak nokta, her şeyi yaratanın Allah olduğudur. İnsanın yaratılışı konusunda çoğunluk, Hz. Âdem’in özel olarak yaratıldığını savunur; canlılardaki değişimi ise bazıları yaratmanın bir yolu sayar.'],
+['Kötülük neden var?','İslam’a göre dünya imtihan yeridir; insana seçme hürriyeti verilmiştir. Acının karşılığı ahirette verilir; bize düşen kötülüğü azaltmaktır.'],
+['Şüphe duyuyorum','Soru sormak ayıp değildir. Hz. İbrâhim de kalbinin yatışmasını istemiştir (Bakara 260). Sorunu “Soru Sor” bölümünden yazabilirsin.']]]};

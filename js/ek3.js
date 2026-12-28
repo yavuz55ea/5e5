@@ -7,7 +7,7 @@ const KONU={
  'Oruç':[['Oruç hangi vakitte başlar?',['İmsak','Güneş doğunca','Öğle']],['Unutarak su içen ne yapar?',['Orucuna devam eder','Kefaret tutar','Orucu bırakır']],['Ramazan’da bilerek yiyen için ne gerekir?',['Kaza ve kefaret','Yalnız fidye','Hiçbir şey']],['Teravih kaç rekâttır?',['20','4','12']],['Akşam orucu açmaya ne denir?',['İftar','Sahur','İmsak']],['Âdetli kadın orucu ne yapar?',['Sonra kaza eder','Yine tutar','Kaza etmez']]],
  'İman ve İslam':[['İmanın şartı kaçtır?',['6','5','12']],['İslam’ın şartı kaçtır?',['5','6','4']],['İlk inen emir nedir?',['Oku','Yaz','Sus']],['Son peygamber kimdir?',['Hz. Muhammed','Hz. Îsâ','Hz. Mûsâ']],['Kur’an’da kaç sure vardır?',['114','99','30']],['Kur’an kaç cüzdür?',['30','20','40']],['İslam’a göre Hz. Îsâ kimdir?',['Peygamber','İlah','Melek']]],
  'Peygamberimiz':[['Peygamberimiz hangi şehirde doğdu?',['Mekke','Medine','Kudüs']],['İlk vahiy nerede geldi?',['Hira mağarası','Sevr mağarası','Mescid-i Nebevî']],['Hicret hangi şehre oldu?',['Medine','Tâif','Şam']],['İlk eşi kimdir?',['Hz. Hatice','Hz. Âişe','Hz. Fâtıma']],['Ona güvenildiği için ne denirdi?',['el-Emîn','es-Sıddîk','el-Fârûk']],['Hangisi hicretten sonra oldu?',['Bedir','İlk vahiy','Tâif yolculuğu']]]};
-function testSecim(){return baslik('neden','Mini Test')+'<p>Bir konu seç.</p><div class="izgara">'+['Karışık',...Object.keys(KONU)].map((k,i)=>`<button class="kutu" style="background:${RENK[i%6]};color:#24302b" data-konutest="${k}">${k}</button>`).join('')+'</div>'+testOzet()}
+function testSecim(){return baslik('neden','Mini Test')+yanlisKarti()+'<p>Bir konu seç.</p><div class="izgara">'+['Karışık',...Object.keys(KONU)].map((k,i)=>`<button class="kutu" style="background:${RENK[i%6]};color:#24302b" data-konutest="${k}">${k}</button>`).join('')+'</div>'+testOzet()}
 function testOzet(){const t=jOku('testsay',{n:0,d:0,s:0});return `<div class="kutu"><b>Çözdüğün test: ${+t.n||0}</b><br>Doğru cevap: ${+t.d||0}/${+t.s||0}</div>`}
 function testBitti(t){const s=jOku('testsay',{n:0,d:0,s:0});s.n=(+s.n||0)+1;s.d=(+s.d||0)+t.puan;s.s=(+s.s||0)+t.s.length;jYaz('testsay',s)}
 
@@ -22,19 +22,22 @@ let sonBildirim='';
 function bildir(metin){const d=document.getElementById('uyari');d.innerHTML=`<span>${kac(metin)}</span><button data-kapat>Tamam</button>`;d.hidden=false;navigator.vibrate?.(300);
  if(window.Notification?.permission!=='granted')return;
  navigator.serviceWorker?.getRegistration().then(r=>r?r.showNotification('5e5',{body:metin,icon:'simge/192.png'}):new Notification('5e5',{body:metin})).catch(()=>{try{new Notification('5e5',{body:metin})}catch{}})}
-function vakitBak(){if(oku('hatirlat')!=='1')return;const b=gunStr(),t=vakitler(b),simdi=Date.now();
- for(const [i,ad] of VAKITAD){const fark=simdi-Date.parse(b+'T'+t[i]+':00+03:00'),k=b+ad;
-  if(fark>=0&&fark<120000&&sonBildirim!==k){sonBildirim=k;bildir(ad+' vakti girdi ('+t[i]+'). Hesaplanan vakittir.'+(planCumle(ad)?' Planın: '+planCumle(ad):''))}}}
+function vakitBak(){if(oku('hatirlat')!=='1'||window.BESAndroid?.alarmKur)return;const ayar=bildirimAyar(),b=gunStr(),t=vakitler(b),simdi=Date.now();
+ for(const [i,ad] of VAKITAD){if(ayar.kapali.includes(i))continue;for(const once of ayar.erken?[0,15]:[0]){
+  const fark=simdi-(Date.parse(b+'T'+t[i]+':00+03:00')-once*60000),k=b+ad+once;
+  if(fark>=0&&fark<120000&&sonBildirim!==k){sonBildirim=k;bildir(once?ad+' vaktine 15 dakika kaldı.':ad+' vakti girdi ('+t[i]+'). Hesaplanan vakittir.'+(planCumle(ad)?' Planın: '+planCumle(ad):''))}}}}
 setInterval(vakitBak,20000);
 // Telefon takvimine alarm olarak: uygulama kapalıyken de hatırlatır
 function takvim(){const iki=n=>String(n).padStart(2,'0'),utc=ms=>{const d=new Date(ms);return d.getUTCFullYear()+iki(d.getUTCMonth()+1)+iki(d.getUTCDate())+'T'+iki(d.getUTCHours())+iki(d.getUTCMinutes())+'00Z'};
  const l=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//5e5//vakit//TR'];
- for(let i=0;i<30;i++){const g=gunStr(-i),t=vakitler(g);for(const [n,ad] of VAKITAD){const ms=Date.parse(g+'T'+t[n]+':00+03:00');
+ for(let i=0;i<30;i++){const g=gunStr(-i),t=vakitler(g);for(const [n,ad] of VAKITAD){if(bildirimAyar().kapali.includes(n))continue;const ms=Date.parse(g+'T'+t[n]+':00+03:00');
   l.push('BEGIN:VEVENT',`UID:5e5-${g}-${n}@5e5`,'DTSTAMP:'+utc(Date.now()),'DTSTART:'+utc(ms),'DTEND:'+utc(ms+600000),`SUMMARY:${ad} vakti (${sehir})`,'BEGIN:VALARM','ACTION:DISPLAY',`DESCRIPTION:${ad} vakti`,'TRIGGER:PT0M','END:VALARM','END:VEVENT')}}
  l.push('END:VCALENDAR');indir(new Blob([l.join('\r\n')],{type:'text/calendar'}),'5e5-vakitler.ics')}
 
 // ---------- Sayfalar ----------
-const GIZLI=[['Cihazında kalanlar','Adın, kadın/erkek seçimin, şehrin, namaz takibin, favorilerin, sayaçların ve test sonuçların yalnızca bu cihazda saklanır. Sunucuya gönderilmez.'],
+const GIZLI=[['Dış bağlantılar','Sesli dinleme açıldığında ses dosyaları islamic.network sunucusundan iner; Diyanet, harita ve paylaşım bağlantıları o sitelerin kendi kurallarına bağlıdır.'],['Cihazında kalanlar','Adın, kadın/erkek seçimin, şehrin, namaz takibin, favorilerin, sayaçların ve test sonuçların yalnızca bu cihazda saklanır. Sunucuya gönderilmez. Zekât hesabına yazdıkların kaydedilmez.'],
+ ['Kimliksiz sayım','Kaç kişinin uygulamayı açtığı ve toplam kaç dakika kullanıldığı sayılır. Ad, takma ad, cihaz numarası veya konum gönderilmez; kimin ne yaptığı görülemez. Açılan bölümler de yalnız toplam sayılır.'],
+ ['Ortak hatim ve anket','Ortak hatimde takma adın ve aldığın cüz herkese görünür. “İşine yaradı mı?” cevabın rastgele bir numarayla, yazdığın not ise geri bildirim olarak gider.'],
  ['Sunucuya gidenler','Soru Sor ve Geri bildirime yazdıkların; Meydan’a yazdığın mesaj ve takma ad, verdiğin oy, şikâyetin, cihazını ayırt eden rastgele bir numara ve Ayarlar’a yazdıysan adın. Telefon veya konum istenmez. “Burada takıldım” notun ve adım numarası da gider.'],
  ['Kim görür?','Yönetici; soruları, geri bildirimleri ve mesajları görür. Onaylanan mesajları ve oy sayılarını herkes görür; adını diğer kullanıcılar görmez. Yönetici veri dosyasını indirdiğinde adını mesajların ve oylarınla birlikte görebilir.'],
  ['Dış hizmetler','Sunucu (Supabase) ve yazı tipi (Google Fonts) sağlayıcıları, bağlantı sırasında IP adresi gibi teknik kayıtlar tutabilir.'],

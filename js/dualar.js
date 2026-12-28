@@ -18,4 +18,4 @@ const D={
 };
 // "İki rekâtlık namaz" adımlarının sırasıyla
 const SOZLER=[[],['tekbir'],[],['subhaneke','euzu','fatiha'],['ihlas'],['tekbir','ruku'],['semi','hamd'],['tekbir','secde'],['fatiha','ihlas'],['tekbir'],['tahiyyat','salli','barik','atina','ighfir'],['selam']];
-const soz=a=>a.map(x=>`<p><b>${D[x][0]}:</b><br>${D[x][1]}</p>`).join('');
+const soz=a=>a.map(x=>`<p><b>${D[x][0]}:</b></p>${window.ARAPCA?.[x]?`<div class="ar">${ARAPCA[x]}</div>`:''}<p>${D[x][1]}</p>`).join('');

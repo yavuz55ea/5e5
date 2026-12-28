@@ -3,6 +3,7 @@ package com.bes.app
 import android.app.Activity
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
 import android.util.Base64
 import android.webkit.JavascriptInterface
@@ -74,6 +75,40 @@ class MainActivity : Activity() {
     }
 
     inner class Kopru {
+        @JavascriptInterface
+        fun alarmKur(liste: String) {
+            Alarmlar.kaydet(applicationContext, liste)
+        }
+
+        @JavascriptInterface
+        fun widgetKur(veri: String) {
+            Vakitler.kaydet(applicationContext, veri)
+        }
+
+        // Namaz bildiriminin telefondaki ses ayarını açar.
+        @JavascriptInterface
+        fun sesAyari() {
+            runOnUiThread {
+                try {
+                    Alarmlar.kanalAc(applicationContext)
+                    val i = Intent("android.settings.CHANNEL_NOTIFICATION_SETTINGS")
+                    i.putExtra("android.provider.extra.APP_PACKAGE", packageName)
+                    i.putExtra("android.provider.extra.CHANNEL_ID", "vakit")
+                    startActivity(i)
+                } catch (e: Exception) {
+                    Toast.makeText(this@MainActivity, "Telefon ayarlarından 5e5 bildirimlerini aç", Toast.LENGTH_LONG).show()
+                }
+            }
+        }
+
+        @JavascriptInterface
+        fun izinIste() {
+            // Android 13 ve üstünde bildirim için kullanıcıdan izin istenir.
+            if (Build.VERSION.SDK_INT >= 33) {
+                runOnUiThread { requestPermissions(arrayOf("android.permission.POST_NOTIFICATIONS"), 3) }
+            }
+        }
+
         @JavascriptInterface
         fun kaydet(ad: String, tur: String, veri: String) {
             val baytlar = Base64.decode(veri, Base64.DEFAULT)
