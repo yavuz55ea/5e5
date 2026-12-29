@@ -102,6 +102,21 @@ class MainActivity : Activity() {
         }
 
         @JavascriptInterface
+        fun alarmSaat(saat: Int, dakika: Int) {
+            runOnUiThread {
+                try {
+                    startActivity(Intent(android.provider.AlarmClock.ACTION_SET_ALARM)
+                        .putExtra(android.provider.AlarmClock.EXTRA_HOUR, saat)
+                        .putExtra(android.provider.AlarmClock.EXTRA_MINUTES, dakika)
+                        .putExtra(android.provider.AlarmClock.EXTRA_MESSAGE, "Sabah namazı"))
+                } catch (e: Exception) { }
+            }
+        }
+
+        @JavascriptInterface
+        fun model(): String = Build.MANUFACTURER + " " + Build.MODEL
+
+        @JavascriptInterface
         fun izinIste() {
             // Android 13 ve üstünde bildirim için kullanıcıdan izin istenir.
             if (Build.VERSION.SDK_INT >= 33) {

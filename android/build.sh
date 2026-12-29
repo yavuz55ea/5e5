@@ -8,7 +8,7 @@ SURUM_KOD=${SURUM_KOD:-1}; SURUM_AD=${SURUM_AD:-1.0}
 rm -rf $OUT; mkdir -p $OUT/assets/www/apk $OUT/classes
 cp -r $WEB/{index.html,css,js,data,simge,fonts,manifest.webmanifest} $OUT/assets/www/
 cp $WEB/apk/liste.js $OUT/assets/www/apk/
-rm -f $OUT/assets/www/js/{meydan-yonetim,panel,kullanim-yonetim}.js
+rm -f $OUT/assets/www/js/{meydan-yonetim,panel,kullanim-yonetim,kisi-yonetim,rapor-yonetim}.js
 mkdir -p $OUT/gen
 aapt package -f -m -J $OUT/gen -M app/src/main/AndroidManifest.xml -S app/src/main/res -I $JAR
 javac --release 8 -d $OUT/classes $OUT/gen/com/bes/app/R.java

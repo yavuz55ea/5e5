@@ -167,3 +167,25 @@ button:disabled{opacity:.55}
 .temalar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .temalar button{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0;padding:10px 6px}
 .temalar .ornek{display:flex;gap:4px}.temalar .ornek i{width:18px;height:18px;border-radius:50%;border:1px solid rgba(128,128,128,.6)}
+
+#sozlesme{position:fixed;inset:0;z-index:100;overflow:auto;background:var(--kagit);padding:16px}
+#sozlesme form{max-width:560px;margin:0 auto}
+#sozlesme label{display:block;margin:10px 0}#sozlesme input:not([type=checkbox]){display:block;width:100%;box-sizing:border-box}
+#sozlesme .onay{display:flex;gap:10px;align-items:flex-start}#sozlesme .onay input{width:24px;height:24px;flex:none;margin:2px 0 0}
+#sozlesme button{display:block;width:100%;margin:8px 0}
+
+.kurtarma{font:700 22px/1.4 monospace;letter-spacing:1px;word-break:break-all;user-select:all;cursor:text}.kurtarma.kucuk{font-size:15px}
+.bahce{display:block;width:100%;max-height:190px}
+.sohbet{max-height:340px;overflow:auto;display:flex;flex-direction:column;gap:8px;margin-bottom:8px}
+.balon{align-self:flex-start;max-width:88%;border:1px solid rgba(128,128,128,.4);border-radius:14px;padding:8px 12px;display:flex;flex-direction:column;overflow-wrap:anywhere;flex:none}
+.balon.benim{align-self:flex-end;background:rgba(128,128,128,.14)}
+.islem{display:flex;gap:6px;flex-wrap:wrap}.islem button{font-size:13px;padding:2px 8px;margin:2px 0}
+.alinti{border-left:3px solid var(--vurgu);padding-left:8px;opacity:.8}
+.hazir{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}.hazir button{flex:none;font-size:14px}
+.cuzler{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px}.cuzler .cuz{margin:0;padding:8px 0}.cuz.alindi{border-style:dashed;border-color:var(--vurgu)}.cuz.bitti{background:var(--vurgu);color:var(--kagit)}
+.sik{display:block;margin:6px 0}.uyeler span{display:inline-block;margin-right:10px}
+.yaslidugme a{display:flex;align-items:center;gap:14px;font-size:1.3em;font-weight:700;min-height:76px}
+html.yasli body{font-size:24px}html.yasli button{min-height:56px}
+.sik{display:flex;align-items:center;gap:10px;min-height:36px}
+.sik input[type=radio],.sik input[type=checkbox]{width:22px;height:22px;min-width:22px;min-height:0;flex:none;margin:0;padding:0}
+#ailequiz p{margin:14px 0}

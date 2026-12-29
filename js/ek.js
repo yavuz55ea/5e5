@@ -142,12 +142,12 @@ function devamEt(deneme=0){if(!devamBekle)return;const d=devamBekle;
  if(d.adim){adim=+d.adim||0;resimli()}scrollTo(0,+d.y||0)}
 
 // ---------- Yedek ----------
-const YEDEK=['cins','sehir','ad','tanisma','fav','buyuk','tema','kodlar','gorulen','sure','takip','yol','zikir','kaza','hesap','oruc','teravih','devam','ezber','okunan','gorev','hedef','kazakildi','mesajg','kardes','takma','kural','meydang','testsay','hatim','arboy','hatirlat','cevapg','serihedef','plan','onay','kid','lakap','izinkullan','bildirim','memnun','cihaz','dakika','gorus','kuranbilgi','ayetyer','sabit','hatimsay','sayimgun','sayimhafta','amac','cumaon','okumahedef','okunangun','sesokuyucu','sestekrar','sesdevam','surumgor','yanlis'];
+const YEDEK=['mektup','yasli','ilkkildim','uyead','uyekul','aile','ailekid','ailepaylas','ailegonderilen','ilkgun','cins','sehir','ad','tanisma','fav','buyuk','tema','kodlar','gorulen','sure','takip','yol','zikir','kaza','hesap','oruc','teravih','devam','ezber','okunan','gorev','hedef','kazakildi','mesajg','kardes','takma','kural','meydang','testsay','hatim','arboy','hatirlat','cevapg','serihedef','plan','onay','kid','lakap','izinkullan','bildirim','memnun','cihaz','dakika','gorus','kuranbilgi','ayetyer','sabit','hatimsay','sayimgun','sayimhafta','amac','cumaon','okumahedef','okunangun','sesokuyucu','sestekrar','sesdevam','surumgor','yanlis'];
 function yedekMetni(){const v={};YEDEK.forEach(k=>{const x=oku(k,null);if(x!==null)v[k]=x});return JSON.stringify({uygulama:'5e5',tarih:gunStr(),veri:v})}
 function yedekYukle(metin){const o=JSON.parse(metin);if(o?.uygulama!=='5e5'||!o.veri)throw new Error('Bu bir 5e5 yedek dosyası değil.');
  const l=Object.entries(o.veri).filter(([k,v])=>YEDEK.includes(k)&&typeof v==='string');
  // sayaçlar sayfaya doğrudan yazıldığı için işaretleme içeren dosya kabul edilmez
- if(!l.length||l.some(([k,v])=>k!=='ad'&&v.includes('<')))throw new Error('Dosya bozuk görünüyor.');
+ if(!l.length||l.some(([k,v])=>!['ad','mektup','uyead','uyekul'].includes(k)&&v.includes('<')))throw new Error('Dosya bozuk görünüyor.');
  // eski yedeklerde kimlik yoksa bu cihazdaki korunur
  YEDEK.filter(k=>!['cihaz','kid','lakap'].includes(k)||o.veri[k]!==undefined).forEach(k=>{try{localStorage.removeItem(k)}catch{}});l.forEach(([k,v])=>yaz(k,v))}
 function indir(blob,ad){const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=ad;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),5000)}
