@@ -6,7 +6,7 @@ window.HADIS40=[
 ['Kardeşin için istemek','Sizden biri kendisi için istediğini kardeşi için de istemedikçe gerçek mümin olamaz.','Buhârî, Îmân; Müslim, Îmân','Ders notunu arkadaşınla paylaş.'],
 ['Hayır söyle veya sus','Allah’a ve ahiret gününe inanan ya hayır söylesin ya sussun.','Buhârî, Edeb; Müslim, Îmân','Öfkeliyken cevap yazma; biraz bekle.'],
 ['Kolaylaştırmak','Kolaylaştırın, zorlaştırmayın; müjdeleyin, nefret ettirmeyin.','Buhârî, İlim','Namaza yeni başlayanı eksiğiyle yüzleştirme, adım adım yardım et.'],
-['Güzel söz','Güzel söz sadakadır.','Buhârî, Edeb; Müslim, Zekât','“Eline sağlık” demeyi ihmal etme.'],
+['Güzel söz','Güzel söz sadakadır.','Buhârî, Cihâd; Müslim, Zekât','“Eline sağlık” demeyi ihmal etme.'],
 ['Temizlik','Temizlik imanın yarısıdır.','Müslim, Tahâret','Abdest aldığın yeri ıslak ve dağınık bırakma.'],
 ['Hayâ','Hayâ (utanma duygusu) imandandır.','Buhârî, Îmân; Müslim, Îmân','Kimse görmese de yakışmayanı yapmamak.'],
 ['Samimiyet','Din nasihattir (samimiyettir): Allah’a, kitabına, elçisine, yöneticilere ve bütün Müslümanlara karşı.','Müslim, Îmân','Arkadaşının hatasını yalnızken, kırmadan söyle.'],

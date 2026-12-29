@@ -23,7 +23,7 @@ let fazlaAcik=false;
 SAYFA.ana=function(){
  const saat=(new Date(Date.now()+108e5)).getUTCHours(),selam=saat<11?'Hayırlı sabahlar':saat<17?'Hayırlı günler':saat<21?'Hayırlı akşamlar':'Hayırlı geceler';
  const gun=Math.floor((Date.now()+108e5)/864e5),bugun=gunStr(),arastir=oku('amac','')==='arastiriyor';
- const ozel=tur=>sunucu(tur).filter(x=>!x.tarih||x.tarih<=bugun).sort((a,b)=>(b.tarih||'').localeCompare(a.tarih||'')||b.id-a.id)[0];
+ const ozel=tur=>sunucu(tur).filter(x=>!x.tarih||x.tarih<=bugun).sort((a,b)=>(b.tarih===bugun)-(a.tarih===bugun)||b.id-a.id)[0];
  const oa=ozel('ayet'),oh=ozel('hadis'),a=oa?[oa.kaynak||'',oa.metin]:ICERIK.ayet[gun%ICERIK.ayet.length],h=oh?[oh.metin,oh.kaynak||'']:ICERIK.hadis[gun%ICERIK.hadis.length];
  const ad=oku('ad','').trim(),rz=ramazanda()&&!arastir?'<a class="kutu" href="#oruc"><div id="sayim"></div></a>':'';
  const gunluk=GOREV[gun%GOREV.length],yapildi=jOku('gorev',[]).includes(bugun),yg=siradakiGun();

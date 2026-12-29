@@ -6,7 +6,7 @@ WEB=${WEB:-..}; OUT=out; JAR=${JAR:-/usr/lib/android-sdk/platforms/android-23/an
 : "${KEYSTORE:?KEYSTORE gerekli}" "${KEYSTORE_PASSWORD:?KEYSTORE_PASSWORD gerekli}"
 SURUM_KOD=${SURUM_KOD:-1}; SURUM_AD=${SURUM_AD:-1.0}
 rm -rf $OUT; mkdir -p $OUT/assets/www/apk $OUT/classes
-cp -r $WEB/{index.html,css,js,data,simge,manifest.webmanifest} $OUT/assets/www/
+cp -r $WEB/{index.html,css,js,data,simge,fonts,manifest.webmanifest} $OUT/assets/www/
 cp $WEB/apk/liste.js $OUT/assets/www/apk/
 rm -f $OUT/assets/www/js/{meydan-yonetim,panel,kullanim-yonetim}.js
 mkdir -p $OUT/gen

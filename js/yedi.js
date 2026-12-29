@@ -7,10 +7,12 @@ const girisSayfa=k=>()=>baslik(k==='sehadet'?'ahlak':'neden',GIRIS[k][0])+GIRIS[
 // ---------- Kıble ----------
 function kibleAci(lat,lon){const R=Math.PI/180,f=lat*R,d=(39.8262-lon)*R,k=21.4225*R;
  return (Math.atan2(Math.sin(d),Math.cos(f)*Math.tan(k)-Math.sin(f)*Math.cos(d))/R+360)%360}
+// Manyetik sapma (doğuya, derece). WMM 2027 değerlerinden illere uydurulan yaklaşık formül.
+function manyetikSapma(ad){const c=REHBER.cities.find(c=>c[0]===ad)||REHBER.cities[0];return +(-2.966+0.1968*c[1]+0.0382*c[2]).toFixed(1)}
 let pusulaAcik=false;
 function pusulaOlay(e){const p=document.getElementById('pusula');if(!p)return;
  const bas=e.webkitCompassHeading??(e.absolute&&e.alpha!=null?360-e.alpha:null);if(bas==null)return;
- const aci=+p.dataset.aci,don=(bas+(screen.orientation?.angle||0))%360,fark=((aci-don+540)%360)-180;
+ const aci=+p.dataset.aci,don=(bas+(+p.dataset.sapma||0)+(screen.orientation?.angle||0))%360,fark=((aci-don+540)%360)-180;
  p.querySelector('.kadran').style.transform=`rotate(${-don}deg)`;
  document.getElementById('kdurum').textContent=Math.abs(fark)<5?'✓ Kıbleye dönüksün.':`${Math.round(Math.abs(fark))}° ${fark>0?'sağa':'sola'} dön.`}
 async function pusulaBaslat(){const d=document.getElementById('kdurum');
@@ -53,7 +55,7 @@ let helalAra='';
 Object.assign(SAYFA,{
 islam:girisSayfa('islam'),sehadet:girisSayfa('sehadet'),allah:girisSayfa('allah'),
 kible(){const c=REHBER.cities.find(c=>c[0]===sehir)||REHBER.cities[0],a=Math.round(kibleAci(c[1],c[2]));
- return baslik('namaz','Kıble Pusulası')+`<div class="kutu orta2"><p><b>${kac(sehir)}</b> için kıble, kuzeyden saat yönünde <b>${a}°</b>.</p><div id="pusula" data-aci="${a}"><div class="kadran"><span class="kz">K</span><span class="kd">D</span><span class="kg">G</span><span class="kb">B</span><i style="transform:rotate(${a}deg)"><em><svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="5" width="20" height="19" rx="2" fill="#222"/><path d="M4 11h20" stroke="#d9a520" stroke-width="3"/></svg></em></i></div></div><button class="hatir" data-pusula>Pusulayı başlat</button><p id="kdurum" aria-live="polite"></p></div><small>Telefon pusulası metal eşyaların yanında ve ayarsızken birkaç derece veya daha fazla sapabilir. Camideki kıble yönü her zaman daha güvenlidir.</small>`},
+ return baslik('namaz','Kıble Pusulası')+`<div class="kutu orta2"><p><b>${kac(sehir)}</b> için kıble, kuzeyden saat yönünde <b>${a}°</b>.</p><div id="pusula" data-aci="${a}" data-sapma="${manyetikSapma(sehir)}"><div class="kadran"><span class="kz">K</span><span class="kd">D</span><span class="kg">G</span><span class="kb">B</span><i style="transform:rotate(${a}deg)"><em><svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="5" width="20" height="19" rx="2" fill="#222"/><path d="M4 11h20" stroke="#d9a520" stroke-width="3"/></svg></em></i></div></div><button class="hatir" data-pusula>Pusulayı başlat</button><p id="kdurum" aria-live="polite"></p></div><small>Telefon pusulası metal eşyaların yanında ve ayarsızken birkaç derece veya daha fazla sapabilir. Camideki kıble yönü her zaman daha güvenlidir.</small>`},
 kerahat(){const s=kerahatSimdi();return baslik('farz','Kerahat Vakitleri')+`<div class="kutu">${s?`<b>Şu an kerahat vakti:</b> ${s[0].toLocaleLowerCase('tr')}.`:'Şu an kerahat vakti değil.'}</div>`+kerahatler().map(([a,b,c])=>`<div class="kutu"><b>${a}</b><br>${b} – ${c} · yaklaşık</div>`).join('')+'<div class="kutu"><b>Ne yapılmaz?</b><p>Bu üç vakitte namaza başlanmaz. Yalnız o günün ikindisi, kılınmadıysa güneş batarken de kılınır. Ayrıca sabahın farzından sonra güneş doğana, ikindinin farzından sonra akşama kadar nafile kılınmaz (kaza kılınabilir).</p></div><small>Süreler hesapla yaklaşık bulunur.</small>'},
 siyer(){return baslik('kuran','Siyer Çizelgesi')+'<div class="cizelge">'+SIYER.map(([y,b,m])=>`<div><time>${y}</time><b>${b}</b><p>${m}</p></div>`).join('')+'</div><small>Yıllar milâdî ve yaklaşık değerlerdir.</small>'},
 helal(){return baslik('neden','Helal mi, Haram mı?')+'<input id="hara" type="search" placeholder="Ara: faiz, midye, dövme" aria-label="Soru ara">'+HELAL.map(([s,c])=>`<div class="hsoru">${acilir(s,`<p>${c}</p>`)}</div>`).join('')+'<small>Kısa bilgidir; kendi durumun için müftülüğe veya Alo 190 Fetva Hattı’na danış.</small>'}

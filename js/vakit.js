@@ -1,4 +1,6 @@
 // PrayerCalc.kt'nin birebir karşılığı
+// Diyanet temkin süreleri (dakika): imsak, güneş, öğle, ikindi, akşam, yatsı
+const TEMKIN=[0,-7,5,4,7,0];
 function compute(year,month,day,lat,lon,tz,asrFactor=1){
   const R=d=>d*Math.PI/180, G=r=>r*180/Math.PI, fix=(a,m)=>((a%m)+m)%m;
   let y=year,m=month; if(m<=2){y--;m+=12}
@@ -13,5 +15,5 @@ function compute(year,month,day,lat,lon,tz,asrFactor=1){
     h=G(Math.acos(Math.min(1,Math.max(-1,v))))/15;return noon(t)+(ccw?-h:h)};
   const asr=t=>angle(-G(Math.atan(1/(asrFactor+Math.tan(R(Math.abs(lat-sun(jd+t).decl)))))),t,false);
   return [angle(18,5/24,true),angle(0.833,6/24,true),noon(0.5),asr(13/24),angle(0.833,18/24,false),angle(17,18/24,false)]
-    .map(h=>{const n=Math.round(fix(h+tz-lon/15,24)*60)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")});
+    .map((h,i)=>{const n=(Math.round(fix(h+tz-lon/15,24)*60)+TEMKIN[i]+1440)%1440;return String(Math.floor(n/60)).padStart(2,"0")+":"+String(n%60).padStart(2,"0")});
 }
