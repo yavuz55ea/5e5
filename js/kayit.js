@@ -1,7 +1,7 @@
 // Sözleşme onayı ve şifreli yedek. Onay yoksa hiçbir ad, model veya numara gönderilmez.
 (function(){
 // Yalnız ders ve okuma sayfaları. Takip, kaza, oruç, plan, not ve ayar sayfaları bilerek yok.
-const ACIK_BOLUM=['ana','abdest','namaz','tamnamaz','kuran','sure','farz','ahlak','neden','onemli','sozluk','temizlik','ozel','elifba','cocuk','esma','peygamber','kissa','dua','hadis40','siyer','helal','meydan','ara','test','dert','islam','sehadet','nafile','cami'];
+const ACIK_BOLUM=['simdi','tefekkur','nimet','muhasebe','hifz','kelime','hayat','yanlis','hicret','ornek','secere','sofra','defter','ailedefter','ramazan','bayram','hatira','ana','abdest','namaz','tamnamaz','kuran','sure','farz','ahlak','neden','onemli','sozluk','temizlik','ozel','elifba','cocuk','esma','peygamber','kissa','dua','hadis40','siyer','helal','meydan','ara','test','dert','islam','sehadet','nafile','cami'];
 const S=window.SOZLESME;if(!S)return;
 const onizleme=()=>location.search.includes('duzenle');
 const onayli=()=>oku('onaydurum','')==='1:'+S.surum;

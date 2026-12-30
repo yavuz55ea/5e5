@@ -117,6 +117,11 @@ class MainActivity : Activity() {
         fun model(): String = Build.MANUFACTURER + " " + Build.MODEL
 
         @JavascriptInterface
+        fun oku(metin: String) {
+            runOnUiThread { soyle(metin.take(1500)) }
+        }
+
+        @JavascriptInterface
         fun izinIste() {
             // Android 13 ve üstünde bildirim için kullanıcıdan izin istenir.
             if (Build.VERSION.SDK_INT >= 33) {
@@ -179,5 +184,24 @@ class MainActivity : Activity() {
     @Deprecated("Deprecated in Java")
     override fun onBackPressed() {
         if (web.canGoBack()) web.goBack() else super.onBackPressed()
+    }
+    private var tts: android.speech.tts.TextToSpeech? = null
+
+    private fun soyle(metin: String) {
+        val dil = if (metin.any { it in '\u0600'..'\u06FF' }) java.util.Locale("ar") else java.util.Locale("tr", "TR")
+        val t = tts
+        if (t != null) {
+            t.language = dil
+            t.speak(metin, android.speech.tts.TextToSpeech.QUEUE_FLUSH, null, "5e5")
+        } else {
+            tts = android.speech.tts.TextToSpeech(this) { durum ->
+                if (durum == android.speech.tts.TextToSpeech.SUCCESS) soyle(metin)
+            }
+        }
+    }
+
+    override fun onDestroy() {
+        tts?.shutdown()
+        super.onDestroy()
     }
 }

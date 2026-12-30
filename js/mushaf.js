@@ -23,7 +23,7 @@ SAYFA.kuran=function(n){
 function ayetBar(n,a){const s=KURAN[n-1],d=document.getElementById('ayetbar'),id=n+':'+a;if(!d||!s[1][a-1])return;
  app.querySelectorAll('.secili').forEach(x=>x.classList.remove('secili'));
  app.querySelector(`[data-ayet="${a}"]`)?.classList.add('secili');
- d.innerHTML=`<div class="kutu abar"><div class="abas"><b data-kaynak>${s[0]} ${a}. ayet</b><button data-abarkapat aria-label="Kapat">✕</button></div><span data-metin hidden>${s[1][a-1][0]}</span>${SECDE.includes(id)?'<p class="secde"><b>Secde ayeti.</b> Okuyan veya duyan için Hanefî mezhebinde tilavet secdesi vaciptir: abdestli olarak kıbleye dön, “Allâhu ekber” deyip bir secde yap, kalk.</p>':''}<div class="satir"><button data-dinle="${id}">▶ Dinle</button>${diyanetBag(n,a,'Anlamı →')}${yildiz('ayet:'+id)}${paylasDugme('Ayet')}</div></div>`}
+ d.innerHTML=`<div class="kutu abar"><div class="abas"><b data-kaynak>${s[0]} ${a}. ayet</b><button data-abarkapat aria-label="Kapat">✕</button></div><span data-metin hidden>${s[1][a-1][0]}</span>${SECDE.includes(id)?'<p class="secde"><b>Secde ayeti.</b> Okuyan veya duyan için Hanefî mezhebinde tilavet secdesi vaciptir: abdestli olarak kıbleye dön, “Allâhu ekber” deyip bir secde yap, kalk.</p>':''}<div class="satir"><button data-dinle="${id}">▶ Dinle</button>${diyanetBag(n,a,'Anlamı →')}${yildiz('ayet:'+id)}${paylasDugme('Ayet')}</div><div class="satir"><small>Yer imi:</small>${YERIMLERI.map(ad=>`<button class="yildiz" data-im="${ad}:${id}">${ad}</button>`).join('')}</div></div>`}
 
 app.addEventListener('click',e=>{const m=/^#kuran-(\d+)$/.exec(location.hash);if(!m)return;
  const p=e.target.closest('[data-kpanel]');

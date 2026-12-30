@@ -24,7 +24,7 @@ const GRUPLAR={ogren:[['Namaza başlangıç',['yol','tamnamaz','namaz','abdest',
 const liste2=(k,kartlar)=>{const g=sunucu('gizle').map(x=>x.baslik);return GRUPLAR[k].map(([baslikAdi,sirali])=>{
  const bos={oneri:!sunucu('oneri').some(x=>x.kategori!=='APK'),ortak:!(+oku('hatimsay',0)>0),indir:!!window.BES_APK};
  const l=sirali.map(y=>kartlar.find(x=>x[0]===y)).filter(x=>x&&!bos[x[0]]&&!g.includes(x[0]));
- return l.length?`<h2>${baslikAdi}</h2>`+l.map(([y,ad,s])=>`<a class="kutu sira" href="#${y}">${simge(s||y)}<span><b>${ad}${y==='sor'?' <i id="yeni"></i>':''}</b><small>${ACIKLAMA[y]||''}</small></span></a>`).join(''):''}).join('')};
+ return l.length?(k==='ibadet'?`<details class="kume"${baslikAdi==='Her gün'?' open':''}><summary>${baslikAdi}</summary>`:`<h2>${baslikAdi}</h2>`)+l.map(([y,ad,s])=>`<a class="kutu sira" href="#${y}">${simge(s||y)}<span><b>${ad}${y==='sor'?' <i id="yeni"></i>':''}</b><small>${ACIKLAMA[y]||''}</small></span></a>`).join('')+(k==='ibadet'?'</details>':''):''}).join('')};
 for(const [k,[ad,ik,kartlar]] of Object.entries(KAPILAR))SAYFA[k]=()=>baslik(ik,ad)+liste2(k,kartlar)+(k==='kesfet'?sunucu('bolum').filter(b=>!(b.kategori||'').startsWith('sayfa')).map(b=>`<a class="kutu satir" href="#bolum-${b.id}">${simge('farz')} ${kac(b.baslik)}</a>`).join(''):'');
 
 // ---------- Alttaki menü ----------

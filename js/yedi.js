@@ -30,17 +30,18 @@ const kerahatSimdi=()=>{const s=simdiSaat();return kerahatler().find(([,a,b])=>s
 
 // ---------- Dinleme ve tekrar ----------
 const OKUYUCU=[['ar.alafasy','Mişâri el-Afâsî'],['ar.husary','Halil el-Husarî'],['ar.minshawi','Sıddîk el-Minşâvî']];
-let ses=null,calan=null;
+let ses=null,calan=null,sesBekle=0;
 const ayetSira=(s,a)=>KURAN.slice(0,s-1).reduce((t,x)=>t+x[1].length,0)+a;
-function sesDur(){ses?.pause();calan=null;document.querySelectorAll('.caliyor').forEach(x=>x.classList.remove('caliyor'));const d=document.getElementById('sesdurum');if(d)d.textContent=''}
-function sesCal(s,a,kalan){const d=document.getElementById('sesdurum');calan={s,a,kalan};
+function sesDur(){clearTimeout(sesBekle);ses?.pause();calan=null;document.querySelectorAll('.caliyor').forEach(x=>x.classList.remove('caliyor'));const d=document.getElementById('sesdurum');if(d)d.textContent=''}
+function sesCal(s,a,kalan){clearTimeout(sesBekle);const d=document.getElementById('sesdurum');calan={s,a,kalan};
  ses||=new Audio();ses.src=`https://cdn.islamic.network/quran/audio/128/${oku('sesokuyucu','')||OKUYUCU[0][0]}/${ayetSira(s,a)}.mp3`;
  document.querySelectorAll('.caliyor').forEach(x=>x.classList.remove('caliyor'));
  const kutu=document.querySelector(`.mushaf [data-ayet="${a}"]`);kutu?.classList.add('caliyor');
- ses.onended=()=>{if(!calan||sayfaAdi()!=='kuran')return sesDur();
+ const sonraki=()=>{if(!calan||sayfaAdi()!=='kuran')return sesDur();
   if(calan.kalan>1)return sesCal(s,a,calan.kalan-1);
   if(oku('sesdevam','1')==='1'&&a<KURAN[s-1][1].length){kutu?.nextElementSibling?.scrollIntoView({behavior:'smooth',block:'center'});return sesCal(s,a+1,+oku('sestekrar','1')||1)}
   sesDur()};
+ ses.onended=()=>{if(oku('sessure','')!=='1')return sonraki();if(d)d.textContent='Sıra sende, tekrar et';sesBekle=setTimeout(sonraki,Math.max(2,ses.duration||3)*1200)};
  const hata=()=>{if(d)d.textContent='Ses açılamadı. İnternet bağlantını kontrol et.'};
  ses.onerror=hata;ses.play().then(()=>{if(d)d.textContent=`${a}. ayet okunuyor`}).catch(e=>{if(e.name!=='AbortError')hata()})}
 addEventListener('hashchange',sesDur);
@@ -78,7 +79,7 @@ function aktarGeldi(){const m=/^#aktar=(.+)$/.exec(location.hash);if(!m)return;h
 addEventListener('hashchange',aktarGeldi);
 
 // ---------- Genel arama: bütün sayfalar ----------
-const ARANAN=['abdest','namaz','temizlik','ozel','tamnamaz','yanildim','teravih','oruc','farz','esma','sozluk','dua','kissa','peygamber','sure','islam','sehadet','allah','siyer','helal','kerahat','kible','zekat','imsakiye','gunler','kardeslik','oneri','yedek','gizlilik','elifba','cocuk','cami'];
+const ARANAN=['hayat','yanlis','hicret','ornek','kelime','abdest','namaz','temizlik','ozel','tamnamaz','yanildim','teravih','oruc','farz','esma','sozluk','dua','kissa','peygamber','sure','islam','sehadet','allah','siyer','helal','kerahat','kible','zekat','imsakiye','gunler','kardeslik','oneri','yedek','gizlilik','elifba','cocuk','cami'];
 const EKKELIME={kible:'kıble pusula yön',yedek:'telefon değiştirme aktarma karekod yedek',bildirim:'ezan sesi bildirim hatırlatma cuma',kuran:'sure ayet meal dinle hatim secde okuma hedefi',zikir:'tesbih zikirmatik salavat',kaza:'kaza borcu',cami:'mescit cami',ayar:'şehir büyük yazı koyu tema',sor:'soru sor hoca'};
 const ESANLAM={vefat:['cenaze','ölüm'],'ölüm':['cenaze'],'boy abdesti':['gusül'],ezan:['vakit'],mescit:['cami'],'kıble':['kible'],umutsuz:['ümit']};
 let aramaDizin=null;

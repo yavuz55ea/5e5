@@ -45,7 +45,7 @@ app.addEventListener('click',e=>{const d=e.target.closest('button');if(!d)return
 // Sayfa altı ekleri
 function ekler(){if(!oku('tanisma',''))return;const s=sayfaAdi()||'ana';
  if(s==='ayar'&&!document.getElementById('yaslikutu'))app.insertAdjacentHTML('beforeend',`<div class="kutu" id="yaslikutu"><b>Yaşlı modu</b><p><small>Çok büyük yazı ve düğmeler; ana ekranda yalnız vakit, namaz ve aile.</small></p><button type="button" data-yasli aria-pressed="${yasli()}">${yasli()?'✓ Açık':'Aç'}</button></div>`);
- if(acik()&&!['ana','geribildirim','sor','aile','ayar',''].includes(s)&&!document.getElementById('hatakutu')&&!app.querySelector('.tanit'))app.insertAdjacentHTML('beforeend','<details id="hatakutu"><summary>Bu sayfada hata var</summary><textarea rows="3" maxlength="800" aria-label="Hatayı anlat" placeholder="Ne yanlış veya eksik?"></textarea><button type="button" data-hatagonder>Gönder</button><p role="status"></p></details>')}
+ if(acik()&&!['ana','geribildirim','sor','aile','ayar',''].includes(s)&&!document.getElementById('hatakutu')&&!app.querySelector('.tanit'))app.insertAdjacentHTML('beforeend','<details id="hatakutu"><summary>Hata bildir</summary><textarea rows="3" maxlength="800" aria-label="Hatayı anlat" placeholder="Ne yanlış veya eksik?"></textarea><button type="button" data-hatagonder>Gönder</button><p role="status"></p></details>')}
 let bekle=0;new MutationObserver(()=>{clearTimeout(bekle);bekle=setTimeout(ekler,80)}).observe(app,{childList:true});
 document.documentElement.classList.toggle('yasli',yasli());
 if(!location.hash||location.hash==='#ana'){ciz()}else ekler();

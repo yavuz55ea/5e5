@@ -9,9 +9,9 @@ window.SOZLESME = {
   surum: 1,
   baslik: 'Kullanıcı Sözleşmesi',
   metin: [
-    'Onay verirsen şu bilgiler uygulamanın sahibine görünür: yazdığın ad ve kullanıcı adı, telefon modelin, uygulamayı ne kadar kullandığın.',
+    'Onay verirsen şu bilgiler uygulamanın sahibine görünür: yazdığın ad ve kullanıcı adı, telefon modelin, uygulamayı ne kadar kullandığın, açtığın ders ve okuma bölümleri, son giriş zamanın.',
     'Şunlar gönderilmez: namaz takibin, kaza borcun, oruç kayıtların, özel hâl günlerin, kişisel notların ve konumun.',
-    'Amaç, Verilerinizin kaybolması halinde sizlere kolayca sağlamak ve verdiğiniz ilgi ve bilgiye göre uygulamayı daha iyi hale getirmek. Bilgiler Supabase sunucusunda tutulur; sunucu yurt dışında olabilir.',
+    'Amaç, uygulamanın kullanılıp kullanılmadığını görmek ve onu geliştirmek. Bilgiler Supabase sunucusunda tutulur; sunucu yurt dışında olabilir.',
     'Onay vermek zorunda değilsin, vermezsen de uygulamanın tamamını kullanabilirsin. Ayarlar’dan istediğin zaman onayını geri çekip bilgilerini silebilirsin.'
   ],
   onayYazisi: 'Metni okudum, bu bilgilerin uygulama sahibine gönderilmesini kabul ediyorum.',
