@@ -3,7 +3,7 @@
 // ---------- Kaldığın ayet ----------
 let ayetZaman=0;
 addEventListener('scroll',()=>{clearTimeout(ayetZaman);ayetZaman=setTimeout(()=>{const m=/^#kuran-(\d+)$/.exec(location.hash);if(!m||scrollY<10)return;
- const l=[...app.querySelectorAll('.ar')],i=l.findIndex(v=>v.parentElement.getBoundingClientRect().bottom>90);if(i>=0)yaz('ayetyer',m[1]+':'+(i+1))},300)},{passive:true});
+ const v=[...app.querySelectorAll('.mushaf [data-ayet]')].find(v=>v.getBoundingClientRect().bottom>140);if(v)yaz('ayetyer',m[1]+':'+v.dataset.ayet)},300)},{passive:true});
 function ayetKarti(){if(location.hash!=='#kuran'||!window.KURAN)return;const [s,a]=oku('ayetyer','').split(':').map(Number);if(!KURAN[s-1]||!(a>0))return;
  app.querySelector('a.kutu[href^="#kuran-"]:not(.suread)')?.remove();
  app.querySelector('h1')?.insertAdjacentHTML('afterend',`<button class="kutu satir hatir" data-ayetyer="${s}:${a}">Kaldığın yer: ${KURAN[s-1][0]}, ${a}. ayet →</button>`)}

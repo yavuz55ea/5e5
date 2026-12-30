@@ -64,8 +64,7 @@ arAyarla();
 function ek3Ciz(){const s=sayfaAdi();
  if(s==='sure'){app.querySelectorAll('details').forEach(d=>{const o=EK3.okunus[d.querySelector('summary').textContent];if(o)d.querySelector('.ar')?.insertAdjacentHTML('afterend',`<p class="okunus"><i>${kac(o)}</i></p>`)});
   app.querySelector('h1')?.insertAdjacentHTML('afterend',arSec()+'<small>Latin harfli okunuş Arapça sesleri tam vermez; bir bilenden dinleyerek öğren.</small>')}
- if(s==='kuran'){app.querySelector('h1')?.insertAdjacentHTML('afterend',arSec()+'<a class="kutu satir" href="#hatim">Hatim takibi</a>');
-  if(hedefAyet&&window.KURAN){const v=app.querySelectorAll('.ar')[hedefAyet-1];hedefAyet=0;if(v)setTimeout(()=>v.parentElement.scrollIntoView(),50)}}
+ if(s==='kuran'&&hedefAyet&&window.KURAN){const v=app.querySelector(`.mushaf [data-ayet="${hedefAyet}"]`);hedefAyet=0;if(v)setTimeout(()=>v.scrollIntoView({block:'center'}),50)}
  if(s==='ayar')app.insertAdjacentHTML('beforeend',`<h2>Vakit hatırlatma</h2><div class="kutu"><button data-hatirlat aria-pressed="${oku('hatirlat')==='1'}">${oku('hatirlat')==='1'?'✓ Açık':'Aç'}</button><p id="hbilgi"><small>Uygulama açıkken vakit girince haber verir. Kapalıyken de hatırlaması için aşağıdaki takvim dosyasını telefonunda aç.</small></p><button data-takvim>30 günlük vakitleri takvime ekle</button></div>`+arSec()+'<a class="kutu satir" href="#gizlilik">Gizlilik</a>')}
 
 app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return;const x=h.dataset;

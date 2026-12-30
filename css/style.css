@@ -189,3 +189,25 @@ html.yasli body{font-size:24px}html.yasli button{min-height:56px}
 .sik{display:flex;align-items:center;gap:10px;min-height:36px}
 .sik input[type=radio],.sik input[type=checkbox]{width:22px;height:22px;min-width:22px;min-height:0;flex:none;margin:0;padding:0}
 #ailequiz p{margin:14px 0}
+/* Kur’an sayfaları */
+.surelist{margin-top:8px}
+#app .suread{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:13px 4px;border-bottom:1px solid var(--soluk)}
+#app .suread[hidden]{display:none}
+#app .suread small{display:inline;color:var(--soluk);white-space:nowrap}
+.kuralt{text-align:center;text-decoration:underline;margin-top:16px}
+.kurbar{position:sticky;top:0;z-index:5;background:var(--kagit);display:flex;justify-content:space-between;align-items:center;gap:6px;padding:6px 0;flex-wrap:wrap}
+.kurbar span{display:flex;gap:6px}
+#app .kurbar button{margin:0;padding:6px 12px;width:auto;min-height:40px;font-size:17px}
+#app .kurbar button[aria-expanded="true"]{background:var(--vurgu);color:var(--kagit)}
+#app .kurbar .durdur{display:none}
+#app:has(.mushaf .caliyor) .kurbar .durdur{display:inline-block}
+.kpanel[hidden]{display:none}
+#app .mushaf{text-align:justify;text-align-last:center;line-height:2.4;margin:8px 0 14px}
+.mushaf span[data-ayet]{cursor:pointer;scroll-margin:90px}
+.mushaf .secili,.mushaf .caliyor{background:color-mix(in srgb,var(--vurgu) 28%,transparent);border-radius:6px;outline:none}
+#app .mushaf button.ayetno{display:inline-flex;align-items:center;justify-content:center;min-width:1.45em;height:1.45em;width:auto;min-height:0;margin:0 2px;padding:0 3px;border:1.5px solid var(--vurgu);border-radius:50%;background:transparent;color:var(--vurgu);box-shadow:none;font:.62em/1 Amiri,serif;vertical-align:middle}
+.mushaf .secdeli .ayetno{border-style:double;border-width:4px}
+.abar{position:fixed;left:8px;right:8px;bottom:calc(70px + env(safe-area-inset-bottom,0px));z-index:7;max-width:600px;margin:0 auto;max-height:55vh;overflow:auto;box-shadow:0 4px 24px rgba(0,0,0,.45)}
+.abas{display:flex;justify-content:space-between;align-items:center}
+#app .abar .abas button{width:auto;margin:0;padding:4px 12px;min-height:0}
+body:has(#ayetbar .abar) main{padding-bottom:300px}

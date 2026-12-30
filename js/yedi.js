@@ -36,7 +36,7 @@ function sesDur(){ses?.pause();calan=null;document.querySelectorAll('.caliyor').
 function sesCal(s,a,kalan){const d=document.getElementById('sesdurum');calan={s,a,kalan};
  ses||=new Audio();ses.src=`https://cdn.islamic.network/quran/audio/128/${oku('sesokuyucu','')||OKUYUCU[0][0]}/${ayetSira(s,a)}.mp3`;
  document.querySelectorAll('.caliyor').forEach(x=>x.classList.remove('caliyor'));
- const kutu=document.querySelector(`[data-dinle="${s}:${a}"]`)?.closest('.kutu');kutu?.classList.add('caliyor');
+ const kutu=document.querySelector(`.mushaf [data-ayet="${a}"]`);kutu?.classList.add('caliyor');
  ses.onended=()=>{if(!calan||sayfaAdi()!=='kuran')return sesDur();
   if(calan.kalan>1)return sesCal(s,a,calan.kalan-1);
   if(oku('sesdevam','1')==='1'&&a<KURAN[s-1][1].length){kutu?.nextElementSibling?.scrollIntoView({behavior:'smooth',block:'center'});return sesCal(s,a+1,+oku('sestekrar','1')||1)}
@@ -60,19 +60,6 @@ kerahat(){const s=kerahatSimdi();return baslik('farz','Kerahat Vakitleri')+`<div
 siyer(){return baslik('kuran','Siyer Çizelgesi')+'<div class="cizelge">'+SIYER.map(([y,b,m])=>`<div><time>${y}</time><b>${b}</b><p>${m}</p></div>`).join('')+'</div><small>Yıllar milâdî ve yaklaşık değerlerdir.</small>'},
 helal(){return baslik('neden','Helal mi, Haram mı?')+'<input id="hara" type="search" placeholder="Ara: faiz, midye, dövme" aria-label="Soru ara">'+HELAL.map(([s,c])=>`<div class="hsoru">${acilir(s,`<p>${c}</p>`)}</div>`).join('')+'<small>Kısa bilgidir; kendi durumun için müftülüğe veya Alo 190 Fetva Hattı’na danış.</small>'}
 });
-
-// ---------- Kur’an sayfasına eklenenler ----------
-function kuranEkle(){if(!window.KURAN||app.dataset.kek===location.hash&&app.querySelector('.kek'))return;const m=/^#kuran-(\d+)$/.exec(location.hash),h=app.querySelector('h1');if(!h)return;
- if(m){const n=+m[1];if(!KURAN[n-1])return;app.dataset.kek=location.hash;
-  h.insertAdjacentHTML('afterend',`<div class="kutu kek"><p>${OZET[n-1]}</p><details class="dinle"><summary>Sesli dinle</summary><select id="okuyucu" aria-label="Okuyucu">${OKUYUCU.map(([k,a])=>`<option value="${k}"${oku('sesokuyucu','')===k?' selected':''}>${a}</option>`).join('')}</select> <select id="tekrar" aria-label="Tekrar sayısı">${[1,3,5,10].map(v=>`<option value="${v}"${(+oku('sestekrar','1'))===v?' selected':''}>Her ayet ${v} kez</option>`).join('')}</select><div class="satir"><button data-dinle="${n}:1">▶ Baştan dinle</button><button data-sesdevam aria-pressed="${oku('sesdevam','1')==='1'}">Sıradakine geç</button><button data-sesdur>Durdur</button></div><p id="sesdurum" aria-live="polite"></p><small>Ses internetten gelir (alquran.cloud); hakları okuyuculara aittir.</small></details></div>`);
-  app.querySelectorAll('.kutu .ar[data-metin]').forEach((v,i)=>{const k=v.parentElement,id=n+':'+(i+1);
-   k.insertAdjacentHTML('beforeend',` <button class="yildiz" data-dinle="${id}">▶ Dinle</button>`);
-   if(SECDE.includes(id))k.insertAdjacentHTML('beforeend','<p class="secde"><b>Secde ayeti.</b> Okuyan veya duyan için Hanefî mezhebinde tilavet secdesi vaciptir: abdestli olarak kıbleye dön, “Allâhu ekber” deyip bir secde yap, kalk.</p>')})}
- else if(location.hash==='#kuran'){app.dataset.kek=location.hash;
-  h.insertAdjacentHTML('afterend','<div class="kek">'+hedefKart()+'</div>');
-  if(oku('kuranbilgi','')==='')h.insertAdjacentHTML('afterend',`<div class="kutu kek"><b>Kur’an okuyabiliyor musun?</b><div class="satir">${secim('kbilgi','0','Hayır',false)}${secim('kbilgi','1','Biraz',false)}${secim('kbilgi','2','Evet',false)}</div></div>`);
-  const kb=oku('kuranbilgi','');if(kb==='0'||kb==='1')h.insertAdjacentHTML('afterend',kb==='0'?'<a class="kutu kek" href="#elifba">Sana öneri: harflerden başla, <b>Elifba →</b></a>':'<a class="kutu kek" href="#sure">Sana öneri: <b>Namaz sureleri →</b></a>');
-  app.querySelectorAll('a.suread').forEach((a,i)=>a.insertAdjacentHTML('beforeend',`<small>${OZET[i]}</small>`))}}
 
 // ---------- Karekodla aktarma ----------
 const b64=u=>btoa(String.fromCharCode(...u)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
@@ -136,14 +123,12 @@ Object.assign(ACIKLAMA,{islam:'Sıfırdan, sade anlatım',sehadet:'Okunuşu, anl
 Object.assign(DEVAMAD,{siyer:'Siyer Çizelgesi',helal:'Helal mi, Haram mı?',islam:'İslam nedir?'});
 
 {const eski=yeniCiz;yeniCiz=function(){eski();const s=sayfaAdi()||'ana';
- if(s==='kuran')kuranEkle();
  if(s==='takip'&&oku('serihedef','')==='')app.querySelector('h1')?.insertAdjacentHTML('afterend',`<div class="kutu"><b>Günlük hedefin kaç vakit?</b><div class="satir">${[1,3,5].map(v=>secim('khedef',String(v),v+' vakit',false)).join('')}</div><small>Farz olan beş vakittir; bu yalnız takipteki hedefindir.</small></div>`);
  if(s==='bildirim')app.insertAdjacentHTML('beforeend',`<h2>Cuma öncesi</h2><div class="kurulum-secim"><button data-cumaon aria-pressed="${oku('cumaon','')==='1'}"><b>${oku('cumaon','')==='1'?'✓ ':''}Cuma namazından 1 saat önce</b><small>Hazırlanman için haber verir</small></button></div>`+(window.BESAndroid?.sesAyari?'<h2>Ezan sesi</h2><button data-sesayar>Bildirim sesini seç</button><small>Telefonunun ayarı açılır; “Ses” bölümünden telefonundaki istediğin sesi (ezan kaydı dahil) seçebilirsin.</small>':'<h2>Ezan sesi</h2><small>Bildirim sesi seçimi Android uygulamasında yapılır.</small>'));
  if(s==='yedek'){app.insertAdjacentHTML('beforeend','<div class="kutu"><b>3. Karekodla aktar</b><p>Dosyayla uğraşmadan yeni telefona geçir.</p><button data-koduret>Karekod oluştur</button><div id="kkod"></div></div><div class="kutu"><b>Aktarma kodun mu var?</b><textarea id="kodgir" rows="3" aria-label="Aktarma kodu"></textarea><button data-kodal>Bilgileri al</button><p id="kdurum2" aria-live="polite"></p></div>')}
 }}
 
 app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return;const x=h.dataset;
- if(x.kbilgi)delete app.dataset.kek;
  if('pusula'in x)pusulaBaslat();
  if(x.dinle){const [s,a]=x.dinle.split(':').map(Number);sesCal(s,a,+oku('sestekrar','1')||1)}
  if('sesdur'in x)sesDur();
