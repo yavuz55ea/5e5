@@ -8,7 +8,7 @@ const adimlar=()=>oku('amac','')==='arastiriyor'?['sen','sehir']:['sen','sehir',
 let sekme=0;
 const secim=(ad,deger,yazi,basili)=>`<button data-${ad}="${deger}" aria-pressed="${basili}">${yazi}</button>`;
 function kurulumAdimi(k){
- if(k==='sen'){const m=oku('amac','');return `<h1>Seni tanıyalım</h1><div class="kurulum-secim">${secim('amac','musluman','<b>Müslümanım</b><small>Öğrenmek ve ibadet etmek istiyorum</small>',m!=='arastiriyor')}${secim('amac','arastiriyor','<b>İslam’ı araştırıyorum</b><small>Tanımak ve soru sormak istiyorum</small>',m==='arastiriyor')}</div><label>Adın (istersen)<input id="ad" maxlength="30" value="${kac(oku('ad',''))}"></label><p>Anlatım kime göre olsun?</p><div class="satir orta">${secim('kcins','1','Kadın',cins==='1')}${secim('kcins','2','Erkek',cins==='2')}</div>`}
+ if(k==='sen'){const m=oku('amac','');return `<h1>Seni tanıyalım</h1><div class="kurulum-secim">${secim('amac','musluman','<b>Müslümanım</b><small>Öğrenmek ve ibadet etmek istiyorum</small>',m!=='arastiriyor')}${secim('amac','arastiriyor','<b>İslam’ı araştırıyorum</b><small>Tanımak ve soru sormak istiyorum</small>',m==='arastiriyor')}</div><label>Adın (istersen)<input id="ad" maxlength="40" value="${kac(oku('ad',''))}"></label>${window.KAYIT?.alt()||''}<p>Anlatım kime göre olsun?</p><div class="satir orta">${secim('kcins','1','Kadın',cins==='1')}${secim('kcins','2','Erkek',cins==='2')}</div>`}
  if(k==='sehir')return `<h1>Hangi şehirdesin?</h1><p>Namaz vakitleri buna göre gösterilir.</p><select id="sehir" aria-label="Şehir">${REHBER.cities.map(c=>`<option${c[0]===sehir?' selected':''}>${c[0]}</option>`).join('')}</select><small>Vakitler hesapla bulunur; resmî Diyanet takvimini esas al.</small>`;
  if(k==='bildirimsor'){const v=oku('hatirlat','');return `<h1>Ezan vakitlerinde bildirim gelsin mi?</h1><div class="kurulum-secim">${secim('bsor','1','<b>Evet</b><small>Vakit girince haber ver</small>',v==='1')}${secim('bsor','0','<b>Hayır</b><small>Sonra açabilirim</small>',v==='0')}</div><small>${window.BESAndroid?'Uygulama kapalıyken de gelir.':'Tarayıcıda yalnız uygulama açıkken uyarır.'}</small>`}
  return ''}
@@ -43,10 +43,10 @@ app.addEventListener('click',e=>{const h=e.target.closest('button');if(!h)return
  if(x.khedef){yaz('serihedef',x.khedef);ciz()}
  if(x.kbilgi){yaz('kuranbilgi',x.kbilgi);ciz()}
  if(x.bsor){yaz('hatirlat',x.bsor==='1'?'1':'0');if(x.bsor==='1'){window.Notification?.requestPermission?.();window.BESAndroid?.izinIste?.()}alarmKur();ciz()}
- if('basla'in x){yaz('tanisma','1');yaz('surumgor',SURUM);history.replaceState(null,'','#ana');ciz();scrollTo(0,0)}
+ if('basla'in x){window.KAYIT?.basla();yaz('tanisma','1');yaz('surumgor',SURUM);history.replaceState(null,'','#ana');ciz();scrollTo(0,0)}
  if('tanitim'in x){yaz('tanisma','');sekme=0;ciz();scrollTo(0,0)}
 });
-app.addEventListener('input',e=>{if(e.target.id==='ad')yaz('ad',e.target.value)});
+app.addEventListener('input',e=>{if(e.target.id==='ad')yaz('ad',e.target.value);if(e.target.id==='yedekiste')yaz('yedekiste',e.target.checked?'1':'')});
 ciz();duzenUygula();uzakAl();
 onayGonder();
 

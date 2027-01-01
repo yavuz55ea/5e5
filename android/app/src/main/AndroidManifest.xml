@@ -32,6 +32,7 @@
             <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_bilgi" />
         </receiver>
         <receiver android:name="com.bes.app.AlarmAlici" android:exported="false" />
+        <receiver android:name="com.bes.app.SesAlici" android:exported="false" />
         <receiver android:name="com.bes.app.AcilisAlici" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

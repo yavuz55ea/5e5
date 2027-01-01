@@ -114,6 +114,7 @@ class AlarmAlici : BroadcastReceiver() {
 class AcilisAlici : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         Alarmlar.kur(context)
+        Titresim.kapat(context)
         Vakitler.ciz(context)
     }
 }

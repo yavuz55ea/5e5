@@ -87,6 +87,9 @@ class MainActivity : Activity() {
 
         // Namaz bildiriminin telefondaki ses ayarını açar.
         @JavascriptInterface
+        fun titresim(dakika: Int): Boolean = Titresim.ac(applicationContext, dakika.coerceIn(1, 60))
+
+        @JavascriptInterface
         fun sesAyari() {
             runOnUiThread {
                 try {

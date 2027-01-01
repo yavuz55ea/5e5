@@ -34,7 +34,7 @@ async function yukle(zorla){const a=aile();if(!a||!acik())return;
  try{await katki();const d=await cag('aile_durum');
   if(aile()?.kod!==a.kod)return;
   if(d){d.ogeler=await Promise.all(d.ogeler.map(async o=>({...o,m:await coz(o)})));durum=d;hata_='';if(a.ad!==d.ad)ayarla({ad:d.ad})}else{durum=null;hata_='Bu gruba artık ulaşılamıyor. Kod yenilenmiş veya gruptan çıkarılmış olabilirsin. Grubu cihazdan kaldırıp yeni davetle katıl.'}
-  jYaz('aileozet',d?{ad:d.ad,toplam:d.toplam,hedef:d.hedef,cagri:a.sessiz?null:d.cagri,zaman:Date.now(),uyeler:d.uyeler.map(u=>u.rumuz)}:null)}
+  jYaz('aileozet',d?{yeni:okunmamis(d,a.kod),kod:a.kod,ad:d.ad,toplam:d.toplam,hedef:d.hedef,cagri:a.sessiz?null:d.cagri,zaman:Date.now(),uyeler:d.uyeler.map(u=>u.rumuz)}:null)}
  catch(e){hata_=e.message}
  const imza=JSON.stringify(durum,(k,v)=>k==='dk'?undefined:v)+hata_;
  if(zorla||imza!==son){const yazi=document.activeElement;if(!zorla&&!document.getElementById('cliste')&&yazi?.closest?.('#aileic')&&/INPUT|TEXTAREA|SELECT/.test(yazi.tagName))return;son=imza;doldur()}
@@ -59,6 +59,14 @@ const saatYaz=z=>new Date(z).toLocaleTimeString('tr-TR',{hour:'2-digit',minute:'
 const baglanti=t=>kac(t).replace(/https?:\/\/[^\s<"']+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer"><u>${u}</u></a>`);
 const sesli=()=>!!(window.BESAndroid?.oku||window.speechSynthesis);
 const tepki=(o,n,yazi)=>`<button type="button" data-fa="tepki" data-id="${o.id}" data-secim="${n}" aria-pressed="${o.secim===n}">${yazi}</button>`;
+const sohbetler=d=>d.ogeler.filter(o=>SOHBET_TUR.includes(o.tur)&&o.m);
+function okunmamis(d,kod){const g=jOku('ailegorulen',{}),l=sohbetler(d);if(g[kod]===undefined){g[kod]=Math.max(0,...l.map(o=>o.id));jYaz('ailegorulen',g);return 0}return l.filter(o=>!o.benim&&o.id>g[kod]).length}
+function goruldu(){const a=aile(),g=jOku('ailegorulen',{}),z=jOku('aileozet',null);g[a.kod]=Math.max(g[a.kod]||0,...sohbetler(durum).map(o=>o.id));jYaz('ailegorulen',g);if(z?.yeni)jYaz('aileozet',{...z,yeni:0});window.rozetCiz?.()}
+// Gruba sonradan katılanlar
+function yeniUye(){if(!durum)return null;const a=aile(),m=jOku('ailebilinen',{}),ad=durum.uyeler.filter(u=>!u.ben).map(u=>u.rumuz);if(!m[a.kod]){m[a.kod]=ad;jYaz('ailebilinen',m);return null}return ad.find(x=>!m[a.kod].includes(x))||null}
+const taniUye=ad=>{const a=aile(),m=jOku('ailebilinen',{});m[a.kod]=[...(m[a.kod]||[]),ad];jYaz('ailebilinen',m)};
+const hosDugme=ad=>`<button type="button" data-fa="hosgeldin" data-ad="${kac(ad)}">Hoş geldin de</button>`;
+let aranan='';
 // Her gönderi sohbette kart veya balon olur
 function balon(o){const m=o.m,ben=o.benim;let ic;
  if(o.tur==='bulusma')ic=`<small>${m.yer==='cami'?'Camide buluşalım':'Buluşma'}</small><b>${kac(m.t)}</b><small>${o.say['0']||0} geliyor, ${o.say['1']||0} sonra katılacak</small><span class="islem acik">${tepki(o,0,'Geliyorum')}${tepki(o,1,'Sonra')}</span>${m.yer==='cami'?'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/cami"><u>Yakındaki camileri aç</u></a>':''}`;
@@ -72,10 +80,11 @@ function balon(o){const m=o.m,ben=o.benim;let ic;
  else if(m.tip==='metin')ic=`<small>${kac(m.kaynak)}</small><span${m.ar?' class="ar"':''}>${kac(m.t)}</span>`;
  else ic=`${m.y?`<small class="alinti">${kac(m.y)}</small>`:''}<span>${baglanti(m.t)}</span>`;
  const duz=o.tur==='mesaj'&&!m.tip,sec=seciliMesaj===o.id;
- return `<div class="balon${ben?' benim':''}${o.tur==='mesaj'&&!m.tip?'':' kart'}" data-mid="${o.id}">${ben?'':`<b class="kim">${kac(o.rumuz)}</b>`}${ic}<small class="zaman">${m.d?'düzenlendi · ':''}${saatYaz(o.zaman)}${o.sabit?' · sabit':''}</small>${sec?`<span class="islem">${o.tur==='mesaj'&&(!m.tip||m.tip==='metin')?`<button type="button" data-fa="yanitla" data-id="${o.id}">Yanıtla</button>`:''}${ben&&duz?`<button type="button" data-fa="duzenle" data-id="${o.id}">Düzenle</button>`:''}${sesli()?`<button type="button" data-fa="oku" data-id="${o.id}">Sesli oku</button>`:''}${durum.kurucu?`<button type="button" data-fa="sabitle" data-id="${o.id}">${o.sabit?'Sabiti kaldır':'Sabitle'}</button>`:''}${sil(o)}</span>`:''}</div>`}
+ return `<div class="balon${ben?' benim':''}${o.tur==='mesaj'&&!m.tip?'':' kart'}" data-mid="${o.id}">${ben?'':`<b class="kim">${kac(o.rumuz)}</b>`}${ic}<small class="zaman">${m.d?'düzenlendi · ':''}${saatYaz(o.zaman)}${o.sabit?' · sabit':''}</small>${sec?`<span class="islem">${o.tur==='mesaj'&&(!m.tip||m.tip==='metin')?`<button type="button" data-fa="yanitla" data-id="${o.id}">Yanıtla</button>`:''}${ben&&duz?`<button type="button" data-fa="duzenle" data-id="${o.id}">Düzenle</button>`:''}${m.t?`<button type="button" data-fa="kopya" data-id="${o.id}">Kopyala</button>`:''}${sesli()?`<button type="button" data-fa="oku" data-id="${o.id}">Sesli oku</button>`:''}${durum.kurucu?`<button type="button" data-fa="sabitle" data-id="${o.id}">${o.sabit?'Sabiti kaldır':'Sabitle'}</button>`:''}${sil(o)}</span>`:''}</div>`}
 // Üstteki ince şerit: hedef çubuğu ve en önemli tek satır
 function seritSatiri(){const yeni=(o,s)=>Date.now()-new Date(o.zaman)<s*36e5,a=aile();
  const acil=turden('dua').filter(o=>o.m.acil&&yeni(o,48)).at(-1);if(acil)return `<span><b>Acil dua:</b> ${kac(acil.m.t)}</span>${tepki(acil,0,'Dua ettim')}`;
+ const yk=yeniUye();if(yk)return `<span><b>${kac(yk)}</b> gruba katıldı.</span>${hosDugme(yk)}`;
  const c=durum.cagri;if(c&&!a.sessiz)return `<span><b>${kac(c.rumuz)}</b>: ${kac(c.vakit)} namazını kılıyorum, gel.</span>`;
  const b=turden('bulusma').filter(o=>yeni(o,12)).at(-1);if(b)return `<span>${kac(b.m.t)}</span>${tepki(b,0,'Geliyorum')}`;
  const bugun=gunStr(),g=turden('takvim').find(o=>o.m.g===bugun||o.m.her&&o.m.g.slice(5)===bugun.slice(5));if(g)return `<span><b>Bugün:</b> ${kac(g.m.t)}</span>`;
@@ -86,8 +95,10 @@ function sohbetCiz(){const k=document.getElementById('cliste');if(!k)return;
   acilmayan=durum.ogeler.filter(o=>SOHBET_TUR.includes(o.tur)&&!o.m).length;
  document.getElementById('cserit').innerHTML=`<a class="chedef" href="#aile">Haftalık hedef <b>${durum.toplam}/${durum.hedef}</b><span class="cubuk2"><b style="width:${Math.min(100,durum.toplam/durum.hedef*100)}%"></b></span></a><div class="cbir">${seritSatiri()}</div>`;
  document.getElementById('cuye').textContent=durum.uyeler.length+' üye'+(aile().sessiz?' · sessizde':'');
- k.innerHTML=(aile().anahtar?'<p class="kilit">Mesajlar şifrelidir, yalnız grubunuz okur.</p>':'<p class="kilit">Bu cihazda şifre anahtarı yok. Gruptan ayrılıp tam davet koduyla yeniden katıl.</p>')+(l.map(balon).join('')||'<p class="kilit">İlk selamı sen ver.</p>')+(acilmayan?`<p class="kilit">${acilmayan} eski mesaj bu anahtarla açılamıyor.</p>`:'');
- if(dipte||ilk){k.scrollTop=k.scrollHeight;k.dataset.ilk='1'}}
+ const suz=aranan?l.filter(o=>[o.rumuz,o.m.t,o.m.kaynak,o.m.kime,...(o.m.s||[])].join(' ').toLocaleLowerCase('tr').includes(aranan)):l;
+ k.innerHTML=(aile().anahtar?'<p class="kilit">Mesajlar şifrelidir, yalnız grubunuz okur.</p>':'<p class="kilit">Bu cihazda şifre anahtarı yok. Gruptan ayrılıp tam davet koduyla yeniden katıl.</p>')+(suz.map(balon).join('')||`<p class="kilit">${aranan?'Bulunamadı.':'İlk selamı sen ver.'}</p>`)+(acilmayan?`<p class="kilit">${acilmayan} eski mesaj bu anahtarla açılamıyor.</p>`:'');
+ if(!aranan&&(dipte||ilk)){k.scrollTop=k.scrollHeight;k.dataset.ilk='1'}
+ goruldu()}
 // [+] menüsü
 const SECENEK=[['cagri','Namaza çağır','namaz'],['hadis','Ayet veya hadis','kuran'],['dua','Dua iste','farz'],['tesekkur','Teşekkür et','ahlak'],['aferin','Aferin gönder','yildiz'],['soz','Söz ver','sure'],['odul','Ödül belirle','yildiz'],['bulusma','Buluşma','namaz'],['cami','Camide buluşalım','abdest'],['anket','Anket','neden'],['liste','Ortak liste','farz'],['cikartma','Çıkartma','yildiz'],['baglanti','Bağlantı','sure']];
 const alan=(ad,yer,ek='')=>`<input name="${ad}" maxlength="300" placeholder="${yer}" aria-label="${yer}" autocomplete="off" ${ek}>`;
@@ -145,8 +156,9 @@ function gonul(){const n=durum.sayac,z=n.zikir||0;
  return `<div class="kutu"><b>İyilik kavanozu</b><p>Bu hafta ${n.iyilik||0} iyilik. Her biri bahçeye bir damla.</p><button type="button" data-fa="say" data-tur="iyilik">Bir iyilik yaptım</button></div>`+
  `<div class="kutu"><b>Grup zikri (salavat)</b><p>${z} / 1000</p><div class="cubuk2"><b style="width:${Math.min(100,z/10)}%"></b></div><button type="button" data-fa="say" data-tur="zikir" data-n="33">33 okudum</button> <button type="button" data-fa="say" data-tur="zikir" data-n="100">100 okudum</button></div>`}
 function konu(){const[b,m,kay]=HADIS40[haftaNo()%HADIS40.length];return `<div class="kutu"><b>${kac(b)}</b><p>${kac(m)}</p><small>${kac(kay)}</small><ol>${SORULAR_.map(s=>`<li>${s}</li>`).join('')}</ol></div>`}
+function davetKare(davet){if(!davet.includes('-'))return '';try{const q=qrcode(0,'M');q.addData(ADRES+'#davet-'+davet);q.make();return `<div class="karekod">${q.createSvgTag({cellSize:4,margin:16,scalable:true})}</div>`}catch{return ''}}
 function ayarlar(){const a=aile(),ben=durum.uyeler.find(u=>u.ben)||{},davet=a.anahtar?a.kod+'-'+a.anahtar:a.kod,d=digerleri();
- return `<div class="kutu"><b>Davet kodu</b><p class="kurtarma kucuk">${kac(davet)}</p><a class="kutu satir" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('5e5 grubumuza katıl. Kodun tamamını kopyala: '+davet+'  '+ADRES)}">Daveti WhatsApp’tan gönder</a><small>Bu kodu yalnız güvendiklerine gönder; koda sahip olan mesajları okuyabilir.</small></div>`+
+ return `<div class="kutu"><b>Davet et</b>${davetKare(davet)}<p><small>Yanındaki kişi kamerayla okutsun; uzaktakine bağlantıyı gönder. Dokununca gruba katılma ekranı açılır.</small></p><button type="button" data-fa="baglanti" data-b="${kac(ADRES+'#davet-'+davet)}">Davet bağlantısını kopyala</button><p><small>Uygulamayı (APK) kullanan, bağlantıyı “Davet koduyla katıl” kutusuna yapıştırsın:</small></p><p class="kurtarma kucuk">${kac(davet)}</p><a class="kutu satir" target="_blank" rel="noopener" href="https://wa.me/?text=${encodeURIComponent('5e5 grubumuza katıl: '+ADRES+'#davet-'+davet)}">Daveti WhatsApp’tan gönder</a><small>Bu kodu yalnız güvendiklerine gönder; koda sahip olan mesajları okuyabilir.</small></div>`+
  `<div class="kutu"><button type="button" data-fa="sessiz" aria-pressed="${!!a.sessiz}">${a.sessiz?'✓ Grup sessizde':'Grubu sessize al'}</button><small>Sessizde namaz çağrıları ana sayfada görünmez.</small></div>`+
  `<div class="kutu"><b>Gruplarım</b>${d.map((g,i)=>`<button type="button" data-fa="gec" data-n="${i}">${kac(g.ad||g.kod)} grubuna geç</button>`).join('')}${d.length<2?'<a class="kutu satir" href="#aile-4">Başka grup kur veya katıl (arkadaş grubu)</a>':''}</div>`+
  `<div class="kutu"><b>Simgem</b><div class="satir">${SIMGELER.map(s=>`<button type="button" data-fa="simge" data-s="${s}" aria-pressed="${ben.simge===s}" aria-label="${s}">${simge(s)}</button>`).join('')}</div></div>`+
@@ -155,7 +167,8 @@ function ayarlar(){const a=aile(),ben=durum.uyeler.find(u=>u.ben)||{},davet=a.an
  `<div class="kutu"><b>Üyeler</b>${durum.uyeler.map(u=>`<p>${simge(SIMGELER.includes(u.simge)?u.simge:'farz')} ${kac(u.rumuz)}${u.kurucu?' (kuran)':''}${u.izliyor?' · izliyor':''}${durum.kurucu&&!u.ben?` <button type="button" data-fa="cikar" data-no="${u.no}">Çıkar</button>`:''}</p>`).join('')}${durum.kurucu?'<button type="button" data-fa="yenile">Davet kodunu yenile</button><small>Birini çıkardıysan yenile ve yeni daveti herkese gönder; herkes yeni kodla yeniden katılır.</small>':''}</div>`+
  '<button type="button" data-fa="ayril">Gruptan ayrıl</button>'}
 function anaGorunum(){const c=durum.cagri,a=aile(),pay=!!a.paylas,hafta=`Bu hafta birlikte ${durum.toplam} / ${durum.hedef} vakit kıldık. Seri ${durum.seri} gün.`;
- return (c&&!a.sessiz?`<div class="kutu cagri"><b>${kac(c.rumuz)}: “${kac(c.vakit)} namazını kılıyorum, gel.”</b><br><small>${c.dk<1?'az önce':c.dk+' dakika önce'}</small></div>`:'')+
+ const yk=yeniUye();
+ return (yk?`<div class="kutu"><b>${kac(yk)} gruba katıldı</b>${hosDugme(yk)}</div>`:'')+(c&&!a.sessiz?`<div class="kutu cagri"><b>${kac(c.rumuz)}: “${kac(c.vakit)} namazını kılıyorum, gel.”</b><br><small>${c.dk<1?'az önce':c.dk+' dakika önce'}</small></div>`:'')+
  `<div class="kutu"><b>${kac(durum.ad)}</b>${bahce(durum.hepsi+durum.iyilik)}<p>Bu hafta birlikte <b>${durum.toplam}</b> / ${durum.hedef} vakit · seri ${durum.seri} gün</p><div class="cubuk2"><b style="width:${Math.min(100,Math.round(durum.toplam/durum.hedef*100))}%"></b></div>${durum.toplam>=durum.hedef?'<p>Maşallah, hedefe ulaştınız!</p>':''}<p class="uyeler">${durum.uyeler.map(u=>`<span>${simge(SIMGELER.includes(u.simge)?u.simge:'farz')} ${kac(u.rumuz)}</span>`).join(' ')}</p></div>`+
  `<a class="kutu buyukbag" href="#aile-1">${simge('neden')} Sohbet</a><a class="kutu buyukbag" href="#aile-2">${simge('farz')} Birlikte</a>`+
  (pay?'':`<div class="kutu"><button type="button" data-fa="pay">Kıldıklarımı ortak hedefe ekle</button><small>Yalnız sayı gider.</small></div>`)+
@@ -174,12 +187,12 @@ function doldur(){if(!aile())return;
  scrollTo(0,y)}
 const baslangic=()=>'<details><summary>Herkese göre başlangıç</summary><a class="kutu satir" href="#cocuk">Çocuklar: oyunla öğrensin</a><a class="kutu satir" href="#yol">Yeni başlayan: tek vakitle, küçük adımlarla</a><a class="kutu satir" href="#ayar">Büyükler: Ayarlar’dan yaşlı modu</a><small>Namaza henüz başlamayan da buradadır: sofrayı kursun, ödülü seçsin, iyilik eklesin. Zorlama; davet et, örnek ol.</small></details>';
 const kurFormlari=()=>`<form id="ailekur" class="kutu"><b>Grup kur</b><label>Grubun adı<input name="ad" maxlength="40" required placeholder="Bizim ev"></label><label>Sana ne diyelim?<input name="rumuz" maxlength="20" required></label><button>Kur</button></form>`+
-  `<form id="ailegir" class="kutu"><b>Davet koduyla katıl</b><label>Davet kodunun tamamı<input name="kod" maxlength="60" required autocomplete="off"></label><label>Sana ne diyelim?<input name="rumuz" maxlength="20" required></label><button>Katıl</button></form><p id="ailehata" role="alert"></p>`;
+  `<form id="ailegir" class="kutu"><b>Davet koduyla katıl</b><label>Davet kodunun tamamı<input name="kod" maxlength="200" required autocomplete="off"></label><label>Sana ne diyelim?<input name="rumuz" maxlength="20" required></label><button>Katıl</button></form><p id="ailehata" role="alert"></p>`;
 SAYFA.aile=function(n){const a=aile(),bas=baslik('farz','Ailece Namaz');
  if(!acik()||!SIFRE.var_)return bas+'<div class="kutu">Grup için sunucu bağlantısı ve güncel bir tarayıcı gerekiyor.</div>'+konu()+baslangic();
  if(!a||n===4)return bas+(a?'<a href="#aile-3"><u>Geri</u></a>':'<p>Ailecek veya arkadaşlarla ortak bir hedefe doğru ilerleyin. Kimin kılıp kılmadığı görünmez ve kaydedilmez.</p>')+kurFormlari()+(a?'':konu()+baslangic());
  son='';serit=true;setTimeout(()=>yukle(true));
- if(n===1){panel=null;seciliMesaj=null;return `<div id="aileic" class="csohbet" role="region" aria-label="Grup sohbeti"><header><a href="#aile" aria-label="Geri">‹</a><div><b>${kac(a.ad||'Ailem')}</b><small id="cuye"></small></div><a href="#aile-3" aria-label="Grup ayarları">⋮</a></header><div id="cserit"></div><div id="cliste"><p class="kilit">Yükleniyor…</p></div><div id="cpanel" hidden></div><div id="cust" hidden></div><form id="cyaz"><button type="button" data-fa="arti" aria-label="Paylaş">+</button><input name="m" maxlength="300" placeholder="Mesaj yaz" aria-label="Mesaj yaz" autocomplete="off"><button aria-label="Gönder">➤</button></form></div>`}
+ if(n===1){panel=null;seciliMesaj=null;aranan='';return `<div id="aileic" class="csohbet" role="region" aria-label="Grup sohbeti"><header><a href="#aile" aria-label="Geri">‹</a><div><b>${kac(a.ad||'Ailem')}</b><small id="cuye"></small></div><button type="button" data-fa="ara" aria-label="Sohbette ara"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M10.5 4.2c3.7-.2 6.4 2.7 6.3 6.3-.1 3.5-2.900 6.3-6.400 6.200-3.500-.1-6.300-2.900-6.200-6.400.1-3.300 2.900-5.900 6.300-6.100M15.300 15.200l4.900 5"/></svg></button><a href="#aile-3" aria-label="Grup ayarları">⋮</a></header><div id="cara" hidden><input id="carakutu" placeholder="Sohbette ara" aria-label="Sohbette ara" autocomplete="off"></div><div id="cserit"></div><div id="cliste"><p class="kilit">Yükleniyor…</p></div><div id="cpanel" hidden></div><div id="cust" hidden></div>${oku('ipucu_sohbet','')?'':`<p id="cipucu" class="ipucu">Soldaki <b>+</b> ile dua iste, anket aç, ayet gönder. Bir mesaja dokunursan yanıtlayabilir ve kopyalayabilirsin. <button type="button" data-fa="ipucu">Anladım</button></p>`}<form id="cyaz"><button type="button" data-fa="arti" aria-label="Paylaş">+</button><input name="m" maxlength="300" placeholder="Mesaj yaz" aria-label="Mesaj yaz" autocomplete="off"><button aria-label="Gönder">➤</button></form></div>`}
  const ust=n===2?'<h1>Birlikte</h1>':n===3?'<h1>Grup ayarları</h1>':'';
  return (n===2||n===3?`<a href="#aile"><u>‹ Gruba dön</u></a>${ust}`:bas+'<p class="kucukbag"><a href="#aile-3"><u>⋮ Davet, üyeler, ayarlar</u></a></p>')+`<div id="aileic" data-s="${n||0}"><div class="kutu">Yükleniyor…</div></div>`+(n?'':baslangic())};
 // Kur, katıl, grup değiştir
@@ -202,6 +215,7 @@ addEventListener('submit',async e=>{const f=e.target;
 // Yukarı kaydırırken şerit gizlenir
 let sonY=0;app.addEventListener('scroll',e=>{const k=e.target;if(k.id!=='cliste')return;const y=k.scrollTop,dip=k.scrollHeight-y-k.clientHeight<60;if(Math.abs(y-sonY)<12&&!dip)return;document.getElementById('cserit').classList.toggle('gizli',y<sonY&&!dip);sonY=y},true);
 function seslioku(t){if(window.BESAndroid?.oku)return window.BESAndroid.oku(t);speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang=/[\u0600-\u06FF]/.test(t)?'ar':'tr-TR';speechSynthesis.speak(u)}
+app.addEventListener('input',e=>{if(e.target.id==='carakutu'&&durum){aranan=e.target.value.trim().toLocaleLowerCase('tr');sohbetCiz()}});
 app.addEventListener('click',async e=>{const d=e.target.closest('button');
  if(!d){const b=e.target.closest('.balon');if(b&&!e.target.closest('a')){seciliMesaj=seciliMesaj===+b.dataset.mid?null:+b.dataset.mid;sohbetCiz()}return}
  const x=d.dataset;
@@ -209,6 +223,11 @@ app.addEventListener('click',async e=>{const d=e.target.closest('button');
  const is=x.fa;if(!is||!aile())return;
  const onayla=()=>{if(d.dataset.onay)return true;d.dataset.onay='1';d.textContent='Emin misin? Tekrar bas';return false};
  try{
+  if(is==='ara'){const c=document.getElementById('cara');c.hidden=!c.hidden;aranan='';c.querySelector('input').value='';if(!c.hidden)c.querySelector('input').focus();sohbetCiz();return}
+  if(is==='ipucu'){yaz('ipucu_sohbet','1');d.parentElement.remove();return}
+  if(is==='hosgeldin'){taniUye(x.ad);d.disabled=true;await ekle('mesaj',{t:`Hoş geldin ${x.ad}! Aramıza katılman güzel oldu.`});return}
+  if(is==='kopya'){const t=durum.ogeler.find(o=>o.id===+x.id)?.m.t||'';try{await navigator.clipboard.writeText(t)}catch{const y=document.createElement('textarea');y.value=t;document.body.append(y);y.select();document.execCommand('copy');y.remove()}d.textContent='Kopyalandı';return}
+  if(is==='baglanti'){try{await navigator.clipboard.writeText(x.b);d.textContent='Kopyalandı'}catch{d.textContent=x.b}return}
   if(is==='arti'){panel=panel?null:'menu';panelCiz()}
   else if(is==='sec'){if(x.s==='cagri'){await cag('aile_ayarla',{p_hedef:null,p_vakit:vakitAdi()});panel=null;panelCiz();await ekle('mesaj',{t:vakitAdi()+' namazını kılıyorum, gel.'})}else{panel=x.s;panelCiz()}}
   else if(is==='cikartma'){panel=null;panelCiz();await ekle('mesaj',{t:CIKARTMA[+x.n][1],tip:'cikartma',c:+x.n})}
@@ -241,5 +260,5 @@ function ayar(){if(sayfaAdi()!=='ayar'||!oku('tanisma',''))return;document.getEl
 window.aileYukle=()=>yukle();
 addEventListener('hashchange',()=>setTimeout(ayar));addEventListener('load',()=>{setTimeout(ayar,100);setTimeout(()=>aile()&&yukle(),2500)});
 setInterval(()=>{if(document.hidden||!aile())return;sayfaAdi()==='aile'?yukle():katki()},8000);
-setInterval(()=>{if(!document.hidden&&aile()&&sayfaAdi()==='ana')yukle()},60000);
+setInterval(()=>{if(!document.hidden&&aile()&&sayfaAdi()!=='aile')yukle()},60000);
 })();

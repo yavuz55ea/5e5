@@ -279,3 +279,7 @@ body.sakin #alt,body.sakin #app>:not(.kutu):not(button):not(#sessizsure){opacity
 #app details.ayargrup{margin:8px 0}
 #app details.ayargrup>summary{font-weight:700}
 body.kurtam #hatakutu,body.kurtam .ezberbilgi{display:none!important}
+.rozet{display:inline-block;min-width:18px;padding:0 5px;margin-left:4px;border-radius:9px;background:#d9534f;color:#fff;font:700 12px/18px sans-serif;text-align:center;font-style:normal}#alt a{position:relative}#alt .rozet{position:absolute;top:2px;right:12%}
+.ipucu{font-size:.9em;border:1px dashed currentColor;border-radius:10px;padding:8px;margin:6px 8px}
+#cara{padding:4px 8px}#cara input{width:100%;box-sizing:border-box}
+.adnot{margin:4px 0;opacity:.85}details.ayrinti{margin:0 0 10px;border:0;background:none;box-shadow:none;padding:0}.ayrinti summary{text-decoration:underline;font-size:.85em}

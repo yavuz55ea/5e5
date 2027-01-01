@@ -34,7 +34,7 @@ let ses=null,calan=null,sesBekle=0;
 const ayetSira=(s,a)=>KURAN.slice(0,s-1).reduce((t,x)=>t+x[1].length,0)+a;
 function sesDur(){clearTimeout(sesBekle);ses?.pause();calan=null;document.querySelectorAll('.caliyor').forEach(x=>x.classList.remove('caliyor'));const d=document.getElementById('sesdurum');if(d)d.textContent=''}
 function sesCal(s,a,kalan){clearTimeout(sesBekle);const d=document.getElementById('sesdurum');calan={s,a,kalan};
- ses||=new Audio();ses.src=`https://cdn.islamic.network/quran/audio/128/${oku('sesokuyucu','')||OKUYUCU[0][0]}/${ayetSira(s,a)}.mp3`;
+ ses||=new Audio();const adres=`https://cdn.islamic.network/quran/audio/128/${oku('sesokuyucu','')||OKUYUCU[0][0]}/${ayetSira(s,a)}.mp3`;
  document.querySelectorAll('.caliyor').forEach(x=>x.classList.remove('caliyor'));
  const kutu=document.querySelector(`.mushaf [data-ayet="${a}"]`);kutu?.classList.add('caliyor');
  const sonraki=()=>{if(!calan||sayfaAdi()!=='kuran')return sesDur();
@@ -43,7 +43,9 @@ function sesCal(s,a,kalan){clearTimeout(sesBekle);const d=document.getElementByI
   sesDur()};
  ses.onended=()=>{if(oku('sessure','')!=='1')return sonraki();if(d)d.textContent='Sıra sende, tekrar et';sesBekle=setTimeout(sonraki,Math.max(2,ses.duration||3)*1200)};
  const hata=()=>{if(d)d.textContent='Ses açılamadı. İnternet bağlantını kontrol et.'};
- ses.onerror=hata;ses.play().then(()=>{if(d)d.textContent=`${a}. ayet okunuyor`}).catch(e=>{if(e.name!=='AbortError')hata()})}
+ const su=calan;
+ (window.sesAdresi?sesAdresi(adres):Promise.resolve(adres)).then(u=>{if(calan!==su)return;ses.src=u;
+ ses.onerror=hata;ses.play().then(()=>{if(d)d.textContent=`${a}. ayet okunuyor`}).catch(e=>{if(e.name!=='AbortError')hata()})})}
 addEventListener('hashchange',sesDur);
 
 // ---------- Okuma hedefi ----------
